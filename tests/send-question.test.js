@@ -57,13 +57,13 @@ test('requires a valid question, supported reading type, and donation proof', as
 
 test('emails the question and attachment through Resend without exposing the recipient in the page', async () => {
   process.env.RESEND_API_KEY = 'test-resend-key';
-  process.env.QUESTION_RECIPIENT = 'private@example.test';
+  delete process.env.QUESTION_RECIPIENT;
   process.env.QUESTION_FROM_EMAIL = 'Daisy <verified@example.test>';
   global.fetch = async (url, options) => {
     assert.equal(url, 'https://api.resend.com/emails');
     assert.equal(options.headers.Authorization, 'Bearer test-resend-key');
     const body = JSON.parse(options.body);
-    assert.deepEqual(body.to, ['private@example.test']);
+    assert.deepEqual(body.to, ['clenella@gmail.com']);
     assert.equal(body.reply_to, 'reader@example.test');
     assert.equal(body.attachments[0].filename, 'donation-proof.png');
     assert.equal(body.attachments[0].content, validPayload().proof.content);
@@ -72,8 +72,50 @@ test('emails the question and attachment through Resend without exposing the rec
   const result = await invoke(validPayload());
   assert.equal(result.status, 200);
   assert.equal(result.body.ok, true);
-  assert.equal(result.body.fallbackUrl, 'mailto:private@example.test');
+  assert.equal(result.body.fallbackUrl, 'mailto:clenella@gmail.com');
   assert.doesNotMatch(JSON.stringify(result.body), /test-resend-key/);
+});
+
+test('parses multipart form data and sends the uploaded proof file', async () => {
+  process.env.RESEND_API_KEY = 'test-resend-key';
+  process.env.QUESTION_FROM_EMAIL = 'Daisy <verified@example.test>';
+  delete process.env.QUESTION_RECIPIENT;
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const boundary = 'tarot-test-boundary';
+  const fields = [
+    ['name', 'Luna'],
+    ['email', 'reader@example.test'],
+    ['readingType', 'oracle'],
+    ['question', 'What is happening now?'],
+    ['website', '']
+  ];
+  const chunks = fields.map(([name, value]) => Buffer.from(
+    `--${boundary}\r\nContent-Disposition: form-data; name="${name}"\r\n\r\n${value}\r\n`
+  ));
+  chunks.push(
+    Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="proof"; filename="receipt.png"\r\nContent-Type: image/png\r\n\r\n`),
+    png,
+    Buffer.from(`\r\n--${boundary}--\r\n`)
+  );
+  const request = Buffer.concat(chunks);
+  global.fetch = async (url, options) => {
+    const body = JSON.parse(options.body);
+    assert.deepEqual(body.to, ['clenella@gmail.com']);
+    assert.match(body.text, /What is happening now\?/);
+    assert.equal(body.attachments[0].content, png.toString('base64'));
+    return { ok: true };
+  };
+  const result = await invoke(undefined, {
+    body: undefined,
+    [Symbol.asyncIterator]: async function* () { yield request; },
+    headers: {
+      host: 'example.test',
+      origin: 'https://example.test',
+      'content-type': `multipart/form-data; boundary=${boundary}`,
+      'x-forwarded-for': '198.51.100.19'
+    }
+  });
+  assert.equal(result.status, 200);
 });
 
 test('rejects cross-origin requests and reports missing delivery configuration', async () => {

@@ -331,16 +331,6 @@ function openDonationGate() {
   showPage();
 }
 
-function bytesToBase64(buffer) {
-  const bytes = new Uint8Array(buffer);
-  let binary = '';
-  const chunkSize = 0x8000;
-  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
-    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
-  }
-  return btoa(binary);
-}
-
 async function submitQuestion(event) {
   event.preventDefault();
   const t = translations[language];
@@ -375,33 +365,31 @@ async function submitQuestion(event) {
   try {
     const response = await fetch('/api/send-question', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: data.get('name'),
-        email: data.get('email'),
-        readingType: data.get('readingType'),
-        question: data.get('question'),
-        website: data.get('website'),
-        proof: { name: proof.name, type: proof.type, content: bytesToBase64(await proof.arrayBuffer()) }
-      })
+      body: data
     });
-    const result = await response.json().catch(() => ({}));
+    const responseText = await response.text();
+    let result;
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      result = { error: responseText.trim() || `The server returned HTTP ${response.status} without a JSON response.` };
+    }
     if (!response.ok) {
-      const errorKey = result.error === 'file_too_large' ? 'questionTooLarge' :
-        result.error === 'invalid_file' ? 'questionInvalidFile' : 'questionError';
-      userError = t[errorKey];
-      throw new Error(t[errorKey]);
+      const errorKey = result.code === 'file_too_large' ? 'questionTooLarge' :
+        result.code === 'invalid_file' ? 'questionInvalidFile' : 'questionError';
+      userError = `${t[errorKey]} ${result.error || `HTTP ${response.status}`}`;
+      throw new Error(userError);
     }
     form.reset();
     status.textContent = t.questionSuccess;
     status.hidden = false;
     const fallback = $('#question-fallback');
-    fallback.href = result.fallbackUrl;
-    fallback.hidden = !result.fallbackUrl;
+    fallback.href = result.fallbackUrl || 'mailto:clenella@gmail.com';
+    fallback.hidden = false;
     fallback.focus();
   } catch (error) {
     console.error('Question submission failed:', error);
-    status.textContent = userError || t.questionError;
+    status.textContent = userError || `${t.questionError} ${error.message || ''}`.trim();
     status.hidden = false;
   } finally {
     submit.disabled = false;
@@ -483,21 +471,27 @@ async function askChat(key, userText) {
   renderChat();
   const requestMessages = [...messages, { role: 'user', content: text }].slice(-19);
   try {
-    const response = await fetch('/.netlify/functions/chat', {
+    const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ language, messages: requestMessages }),
       signal: AbortSignal.timeout(30000)
     });
-    if (!response.ok) throw new Error(`Chat request failed (${response.status})`);
-    const result = await response.json();
+    const responseText = await response.text();
+    let result;
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      result = { error: responseText.trim() || `The server returned HTTP ${response.status} without a JSON response.` };
+    }
+    if (!response.ok) throw new Error(result.error || `Chat request failed (HTTP ${response.status}).`);
     if (typeof result.reply !== 'string' || !result.reply.trim() || result.reply.length > 4000) throw new Error('Invalid chat response');
     messages.push({ role: 'user', content: text }, { role: 'assistant', content: result.reply });
     if (messages.length > 18) messages.splice(0, messages.length - 18);
     chatHistory.push({ type: 'bot', text: result.reply });
   } catch (error) {
     console.error('Lunar assistant request failed:', error);
-    chatHistory.push({ type: 'bot', key: 'error' });
+    chatHistory.push({ type: 'bot', text: `${translations[language].chatError}\n${error.message || ''}`.trim() });
   } finally {
     chatBusy = false;
     renderChat();

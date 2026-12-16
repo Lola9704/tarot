@@ -1,5 +1,6 @@
 const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const MAX_REQUEST_BYTES = 4.25 * 1024 * 1024;
+const DEFAULT_QUESTION_RECIPIENT = 'clenella@gmail.com';
 const ALLOWED_TYPES = new Set([
   'application/pdf',
   'image/avif',
@@ -18,8 +19,81 @@ function respond(res, status, payload) {
   res.end(JSON.stringify(payload));
 }
 
-function parseBody(body) {
-  if (typeof body === 'string') return JSON.parse(body);
+async function readBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (Buffer.isBuffer(req.body) || typeof req.body === 'string') return req.body;
+    return req.body;
+  }
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of req) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    length += buffer.length;
+    if (length > MAX_REQUEST_BYTES) {
+      const error = new Error('request_too_large');
+      error.code = 'request_too_large';
+      throw error;
+    }
+    chunks.push(buffer);
+  }
+  return Buffer.concat(chunks, length);
+}
+
+function parseMultipart(body, contentType) {
+  const boundaryMatch = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType);
+  if (!boundaryMatch) throw new Error('invalid_multipart');
+  const boundary = boundaryMatch[1] || boundaryMatch[2].trim();
+  if (!boundary || boundary.length > 200) throw new Error('invalid_multipart');
+
+  const delimiter = Buffer.from(`--${boundary}`);
+  const separator = Buffer.from('\r\n\r\n');
+  const fields = Object.create(null);
+  let cursor = body.indexOf(delimiter);
+  if (cursor !== 0) throw new Error('invalid_multipart');
+
+  while (cursor !== -1) {
+    cursor += delimiter.length;
+    if (body.subarray(cursor, cursor + 2).toString() === '--') break;
+    if (body.subarray(cursor, cursor + 2).toString() !== '\r\n') throw new Error('invalid_multipart');
+    const headersEnd = body.indexOf(separator, cursor + 2);
+    if (headersEnd === -1) throw new Error('invalid_multipart');
+    const headerText = body.toString('latin1', cursor + 2, headersEnd);
+    const disposition = /^content-disposition:\s*form-data;([^\r\n]+)$/im.exec(headerText);
+    if (!disposition) throw new Error('invalid_multipart');
+    const nameMatch = /\bname="([^"]+)"/i.exec(disposition[1]);
+    if (!nameMatch) throw new Error('invalid_multipart');
+
+    const contentStart = headersEnd + separator.length;
+    const nextDelimiter = body.indexOf(delimiter, contentStart);
+    if (nextDelimiter === -1 || nextDelimiter < 2) throw new Error('invalid_multipart');
+    const contentEnd = nextDelimiter - 2;
+    const name = nameMatch[1];
+    if (Object.hasOwn(fields, name)) throw new Error('invalid_multipart');
+    const filenameMatch = /\bfilename="([^"]*)"/i.exec(disposition[1]);
+    if (filenameMatch) {
+      const typeMatch = /^content-type:\s*([^\r\n]+)/im.exec(headerText);
+      fields[name] = {
+        name: filenameMatch[1],
+        type: typeMatch ? typeMatch[1].trim().toLowerCase() : 'application/octet-stream',
+        content: body.subarray(contentStart, contentEnd).toString('base64')
+      };
+    } else {
+      fields[name] = body.toString('utf8', contentStart, contentEnd);
+    }
+    cursor = nextDelimiter;
+  }
+  return fields;
+}
+
+function parseBody(body, contentType = '') {
+  if (Buffer.isBuffer(body)) {
+    if (/^multipart\/form-data\b/i.test(contentType)) return parseMultipart(body, contentType);
+    body = body.toString('utf8');
+  }
+  if (typeof body === 'string') {
+    if (/^multipart\/form-data\b/i.test(contentType)) return parseMultipart(Buffer.from(body, 'binary'), contentType);
+    return JSON.parse(body);
+  }
   return body;
 }
 
@@ -96,12 +170,14 @@ async function handler(req, res) {
 
   let payload;
   try {
-    payload = parseBody(req.body);
-  } catch {
-    return respond(res, 400, { error: 'invalid_request' });
+    const body = await readBody(req);
+    payload = parseBody(body, req.headers['content-type'] || '');
+  } catch (error) {
+    if (error.code === 'request_too_large') return respond(res, 413, { error: 'The request exceeds the 4 MB upload limit.' });
+    return respond(res, 400, { error: 'The request body is invalid. Submit the form with all required fields and a proof attachment.' });
   }
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-    return respond(res, 400, { error: 'invalid_request' });
+    return respond(res, 400, { error: 'Please provide a valid name, email, reading type, and question.' });
   }
   if (Buffer.byteLength(JSON.stringify(payload)) > MAX_REQUEST_BYTES) {
     return respond(res, 413, { error: 'file_too_large' });
@@ -120,16 +196,18 @@ async function handler(req, res) {
   if (proof.error) return respond(res, proof.error === 'file_too_large' ? 413 : 400, { error: proof.error });
 
   if (isRateLimited(getClientKey(req))) return respond(res, 429, { error: 'rate_limited' });
-  const { RESEND_API_KEY, QUESTION_RECIPIENT, QUESTION_FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !QUESTION_RECIPIENT || !QUESTION_FROM_EMAIL ||
+  const { RESEND_API_KEY, QUESTION_FROM_EMAIL } = process.env;
+  const QUESTION_RECIPIENT = process.env.QUESTION_RECIPIENT || DEFAULT_QUESTION_RECIPIENT;
+  if (!RESEND_API_KEY || !QUESTION_FROM_EMAIL ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(QUESTION_RECIPIENT)) {
-    return respond(res, 503, { error: 'delivery_not_configured' });
+    return respond(res, 503, { error: 'Email delivery is not configured. Set RESEND_API_KEY and QUESTION_FROM_EMAIL in Vercel Environment Variables, then redeploy.' });
   }
 
   const readingType = { tarot: 'Tarot — Unspoken Blocks', oracle: 'Oracle — Clarity & Solutions', energy: 'Direct Energy — No Cards' }[payload.readingType];
   const request = {
     from: QUESTION_FROM_EMAIL,
     to: [QUESTION_RECIPIENT],
+    ...(process.env.QUESTION_SEND_CONFIRMATION === 'true' ? { cc: [payload.email.trim()] } : {}),
     reply_to: payload.email.trim(),
     subject: `New reading question — ${readingType}`,
     text: [
@@ -154,8 +232,10 @@ async function handler(req, res) {
       signal: AbortSignal.timeout(15000)
     });
     if (!response.ok) {
+      const details = await response.json().catch(() => ({}));
+      const message = typeof details.message === 'string' ? `: ${details.message.slice(0, 300)}` : '';
       console.error('Question email delivery failed with status:', response.status);
-      return respond(res, 502, { error: 'delivery_failed' });
+      return respond(res, 502, { error: `Email provider rejected the submission (HTTP ${response.status})${message}` });
     }
     return respond(res, 200, {
       ok: true,
@@ -163,10 +243,11 @@ async function handler(req, res) {
     });
   } catch (error) {
     console.error('Question email delivery failed:', error.name);
-    return respond(res, 502, { error: 'delivery_failed' });
+    return respond(res, 502, { error: `Could not connect to the email provider (${error.name || 'network error'}). Check the Vercel function logs and try again.` });
   }
 }
 
 module.exports = handler;
 module.exports.MAX_FILE_BYTES = MAX_FILE_BYTES;
 module.exports.rateLimits = rateLimits;
+module.exports.config = { api: { bodyParser: false } };
