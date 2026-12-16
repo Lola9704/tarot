@@ -142,9 +142,29 @@ const additions = {
   en: {
     navLabel: 'Main navigation', navHub: 'Lunar Hub', navPhilosophy: 'Philosophy', navMethod: 'Methodology', navProof: 'Real Readings', navPricing: 'Pricing & Donations', navSoul: 'Soul Care', navCta: 'Book / Donate',
     pageBack: '← Back to Lunar Hub / Home', pagePrevious: '← Previous', pageNext: 'Next',
+    sendQuestion: 'Send Your Question', sendQuestionStep: 'Step 2: Send Your Question',
+    gateEyebrow: 'ONE MOMENT BEFORE YOU CONTINUE', gateQuestion: 'Before sending your question: Did you complete your donation?',
+    gateNo: 'No, not yet', gateYes: 'Yes, I donated',
+    gateLocked: 'A donation (from €0 / pay what you can via Stripe) must be completed before you can submit your question.',
+    gateDonate: 'Donate Now on Stripe ↗',
+    questionEyebrow: 'YOUR READING · STEP 2', questionTitle: 'Send Your Question',
+    questionIntro: 'Share what is happening in the present, and attach your proof of donation.',
+    questionName: 'Name / Pseudo', questionEmail: 'Your Email (to receive your reading)', questionType: 'Reading Type',
+    typeTarot: 'Tarot — Unspoken Blocks', typeOracle: 'Oracle — Clarity & Solutions', typeEnergy: 'Direct Energy — No Cards',
+    questionProof: 'Proof of Donation (Mandatory Attachment)',
+    questionProofHelp: 'Please attach your proof of donation — Stripe receipt screenshot or PDF, thank you.',
+    questionMessage: 'Your Question / Current Situation',
+    questionPlaceholder: 'Please focus on what is happening now; readings do not predict the future.',
+    questionSubmit: 'Send Your Question', questionSending: 'Sending securely…',
+    questionSuccess: 'Your question and donation proof have been sent. Thank you.',
+    questionFallback: 'If needed, contact us using your email app.',
+    questionError: 'We could not send your question. Please try again in a moment.',
+    questionTooLarge: 'Please choose an image or PDF smaller than 3 MB.',
+    questionInvalidFile: 'Please attach an image or PDF as proof of donation.',
+    questionGateClosed: 'Please confirm your donation before submitting your question.',
     heroCta: 'Get Your Reading Now (Pay What You Can)', archiveCta: 'See All Full Readings on Google Drive', nextCta: 'Be Next — Request Your Reading',
     pricingTitle: 'Pricing & Sacred Donation', stepsTitle: 'How it works', steps: ['Choose your donation via Stripe.', 'Send your question and context.', 'Receive your unfiltered Tarot & Oracle reading.'],
-    stepsNote: 'Check the Stripe page for instructions on how to send your question. The checkout must be configured by Daisy; this website cannot collect or deliver reading requests itself.',
+    stepsNote: 'After donating, return here and use Send Your Question to submit your details and receipt. Payment options are configured at Stripe checkout.',
     chatPrivacy: 'AI assistant powered by Anthropic. Messages are sent to Anthropic; please do not share sensitive information.', typing: 'The lunar assistant is thinking…', chatError: 'The assistant is unavailable right now. Please try again later. You can still use the donation and archive links below.',
     ritualTitle: 'A practical cord-cutting ritual', ritualIntro: 'A symbolic exercise for letting go. Keep it simple:',
     ritualSteps: ["Write the person's name multiple times on a piece of paper.", 'Place the paper in a sealed, clearly labelled container with vinegar.', 'Keep it in the refrigerator for a few days — 3 days maximum.', 'Remove and cut the paper to symbolically sever the tie, then dispose of it safely.'],
@@ -160,9 +180,30 @@ const additions = {
   fr: {
     navLabel: 'Navigation principale', navHub: 'Portail lunaire', navPhilosophy: 'Philosophie', navMethod: 'Méthode', navProof: 'Lectures réelles', navPricing: 'Tarifs & dons', navSoul: "Soin de l'âme", navCta: 'Réserver / Donner',
     pageBack: '← Retour au portail lunaire / Accueil', pagePrevious: '← Précédent', pageNext: 'Suivant',
+    sendQuestion: 'Envoyer votre question', sendQuestionStep: 'Étape 2 : Envoyer votre question',
+    gateEyebrow: 'UN INSTANT AVANT DE CONTINUER',
+    gateQuestion: "Avant d'envoyer votre question : Avez-vous effectué votre donation ?",
+    gateNo: 'Non, pas encore', gateYes: "Oui, j'ai fait un don",
+    gateLocked: 'Une donation (à partir de 0 € / selon vos moyens via Stripe) doit être effectuée avant de pouvoir envoyer votre question.',
+    gateDonate: 'Faire un don sur Stripe ↗',
+    questionEyebrow: 'VOTRE LECTURE · ÉTAPE 2', questionTitle: 'Envoyer votre question',
+    questionIntro: 'Décrivez ce qui se passe dans le présent et joignez votre preuve de donation.',
+    questionName: 'Nom / Pseudo', questionEmail: 'Votre e-mail (pour recevoir votre lecture)', questionType: 'Type de lecture',
+    typeTarot: 'Tarot — Blocages inexprimés', typeOracle: 'Oracle — Clarté et solutions', typeEnergy: 'Énergie directe — Sans cartes',
+    questionProof: 'Preuve de donation (pièce jointe obligatoire)',
+    questionProofHelp: 'Veuillez joindre votre preuve de donation — capture du reçu Stripe ou PDF, merci.',
+    questionMessage: 'Votre question / situation actuelle',
+    questionPlaceholder: "Concentrez-vous sur ce qui se passe maintenant ; les lectures ne prédisent pas l'avenir.",
+    questionSubmit: 'Envoyer votre question', questionSending: 'Envoi sécurisé…',
+    questionSuccess: 'Votre question et votre preuve de donation ont été envoyées. Merci.',
+    questionFallback: 'Si besoin, contactez-nous avec votre application de messagerie.',
+    questionError: "Nous n'avons pas pu envoyer votre question. Veuillez réessayer dans un instant.",
+    questionTooLarge: 'Veuillez choisir une image ou un PDF de moins de 3 Mo.',
+    questionInvalidFile: 'Veuillez joindre une image ou un PDF comme preuve de donation.',
+    questionGateClosed: 'Veuillez confirmer votre donation avant d’envoyer votre question.',
     heroCta: 'Demandez votre lecture (don libre)', archiveCta: 'Voir toutes les lectures sur Google Drive', nextCta: 'À votre tour — Demander une lecture',
     pricingTitle: 'Tarifs & don sacré', stepsTitle: 'Comment ça marche', steps: ['Choisissez votre don via Stripe.', 'Envoyez votre question et son contexte.', 'Recevez votre lecture de Tarot & Oracle sans filtre.'],
-    stepsNote: "Consultez la page Stripe pour savoir comment envoyer votre question. Daisy doit configurer le paiement ; ce site ne peut ni recueillir ni transmettre les demandes de lecture lui-même.",
+    stepsNote: "Après votre don, revenez ici et utilisez « Envoyer votre question » pour transmettre vos coordonnées et votre reçu. Les options de paiement se configurent sur Stripe.",
     chatPrivacy: 'Assistant IA propulsé par Anthropic. Les messages sont envoyés à Anthropic. Ne partagez pas de données sensibles.', typing: "L’assistant lunaire réfléchit…", chatError: "L’assistant est indisponible pour le moment. Réessayez plus tard. Les liens de don et d’archives restent disponibles ci-dessous.",
     ritualTitle: 'Un rituel pratique pour couper les liens', ritualIntro: 'Un exercice symbolique pour lâcher prise. Faites simple :',
     ritualSteps: ["Écrivez plusieurs fois le nom de la personne sur un papier.", 'Placez le papier avec du vinaigre dans un récipient fermé et clairement étiqueté.', 'Gardez-le au réfrigérateur quelques jours — 3 jours maximum.', 'Retirez et découpez le papier pour couper symboliquement le lien, puis jetez-le sans risque.'],
@@ -178,9 +219,30 @@ const additions = {
   es: {
     navLabel: 'Navegación principal', navHub: 'Portal lunar', navPhilosophy: 'Filosofía', navMethod: 'Metodología', navProof: 'Lecturas reales', navPricing: 'Precios y donaciones', navSoul: 'Cuidado del alma', navCta: 'Reservar / Donar',
     pageBack: '← Volver al portal lunar / Inicio', pagePrevious: '← Anterior', pageNext: 'Siguiente',
+    sendQuestion: 'Enviar tu pregunta', sendQuestionStep: 'Paso 2: Enviar tu pregunta',
+    gateEyebrow: 'UN MOMENTO ANTES DE CONTINUAR',
+    gateQuestion: 'Antes de enviar tu pregunta: ¿Ya realizaste tu donación?',
+    gateNo: 'No, todavía no', gateYes: 'Sí, ya doné',
+    gateLocked: 'Debes completar una donación (desde 0 € / aporta lo que puedas por Stripe) antes de enviar tu pregunta.',
+    gateDonate: 'Donar ahora en Stripe ↗',
+    questionEyebrow: 'TU LECTURA · PASO 2', questionTitle: 'Enviar tu pregunta',
+    questionIntro: 'Cuéntanos qué está pasando en el presente y adjunta tu comprobante de donación.',
+    questionName: 'Nombre / Seudónimo', questionEmail: 'Tu correo (para recibir tu lectura)', questionType: 'Tipo de lectura',
+    typeTarot: 'Tarot — Bloqueos no expresados', typeOracle: 'Oráculo — Claridad y soluciones', typeEnergy: 'Energía directa — Sin cartas',
+    questionProof: 'Comprobante de donación (archivo obligatorio)',
+    questionProofHelp: 'Adjunta tu comprobante de donación — captura del recibo de Stripe o PDF, gracias.',
+    questionMessage: 'Tu pregunta / situación actual',
+    questionPlaceholder: 'Enfócate en lo que ocurre ahora; las lecturas no predicen el futuro.',
+    questionSubmit: 'Enviar tu pregunta', questionSending: 'Enviando de forma segura…',
+    questionSuccess: 'Tu pregunta y comprobante de donación se han enviado. Gracias.',
+    questionFallback: 'Si lo necesitas, contáctanos desde tu aplicación de correo.',
+    questionError: 'No se pudo enviar tu pregunta. Inténtalo de nuevo en un momento.',
+    questionTooLarge: 'Elige una imagen o PDF de menos de 3 MB.',
+    questionInvalidFile: 'Adjunta una imagen o PDF como comprobante de donación.',
+    questionGateClosed: 'Confirma tu donación antes de enviar tu pregunta.',
     heroCta: 'Solicita tu lectura ahora (aporta lo que puedas)', archiveCta: 'Ver todas las lecturas en Google Drive', nextCta: 'Te toca — Solicita tu lectura',
     pricingTitle: 'Precios y donación sagrada', stepsTitle: 'Cómo funciona', steps: ['Elige tu donación mediante Stripe.', 'Envía tu pregunta y su contexto.', 'Recibe tu lectura de Tarot y Oráculo sin filtros.'],
-    stepsNote: 'Consulta la página de Stripe para saber cómo enviar tu pregunta. Daisy debe configurar el pago; este sitio no puede recoger ni entregar solicitudes de lectura por sí mismo.',
+    stepsNote: 'Después de donar, vuelve aquí y usa « Enviar tu pregunta » para mandar tus datos y el comprobante. Las opciones de pago se configuran en Stripe.',
     chatPrivacy: 'Asistente de IA de Anthropic. Los mensajes se envían a Anthropic. No compartas información sensible.', typing: 'El asistente lunar está pensando…', chatError: 'El asistente no está disponible ahora. Inténtalo más tarde. Los enlaces de donación y archivo siguen disponibles abajo.',
     ritualTitle: 'Un ritual práctico para cortar lazos', ritualIntro: 'Un ejercicio simbólico para soltar. Sin complicaciones:',
     ritualSteps: ['Escribe varias veces el nombre de la persona en un papel.', 'Coloca el papel con vinagre en un recipiente cerrado y claramente etiquetado.', 'Guárdalo en el refrigerador unos días: 3 días como máximo.', 'Saca y corta el papel para cortar el lazo simbólicamente; después deséchalo de forma segura.'],
@@ -198,12 +260,14 @@ Object.keys(translations).forEach(lang => Object.assign(translations[lang], addi
 
 let language = 'en';
 let lightboxIndex = 0;
+let donationConfirmed = false;
 const sectionIds = ['philosophy', 'methodology', 'present', 'proof', 'pricing', 'soul-care'];
 const chatHistory = [{ type: 'bot', key: 'welcome' }];
 const messages = [];
 let chatBusy = false;
 const $ = selector => document.querySelector(selector);
 const lightbox = $('#lightbox');
+const donationGate = $('#donation-gate');
 const external = (url, label, className = 'button button-outline') => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
 
 function renderPortals() {
@@ -224,9 +288,9 @@ function renderSections() {
   if (index === 3) {
     content += `<div class="gallery">${readingImages.map((src, i) => `<button class="gallery-item" type="button" data-image="${i}"><img src="${src}" alt="" loading="lazy"><span>${t.readingImage} 0${i + 1}</span></button>`).join('')}</div>`;
     content += external(DRIVE_URL, t.archiveCta, 'button button-gold');
-    content += `<div class="dialog-cta"><h3>${t.proofCta}</h3>${external(STRIPE_URL, t.nextCta, 'button button-gold')}</div>`;
+    content += `<div class="dialog-cta"><h3>${t.proofCta}</h3><div class="question-cta-stack">${external(STRIPE_URL, t.nextCta, 'button button-gold')} <a class="button button-outline" href="#send-question" data-send-question>${t.sendQuestionStep}</a></div></div>`;
   }
-  if (index === 4) content += `<h3 class="subheading">${t.stepsTitle}</h3><ol class="pricing-steps">${t.steps.map(step => `<li>${step}</li>`).join('')}</ol><p class="small-note">${t.stepsNote}</p><div class="dialog-actions">${external(STRIPE_URL, t.request, 'button button-gold')}</div><p class="small-note">${t.donationNote}</p>`;
+  if (index === 4) content += `<h3 class="subheading">${t.stepsTitle}</h3><ol class="pricing-steps">${t.steps.map(step => `<li>${step}</li>`).join('')}</ol><p class="small-note">${t.stepsNote}</p><div class="dialog-actions question-cta-stack">${external(STRIPE_URL, t.request, 'button button-gold')} <a class="button button-outline" href="#send-question" data-send-question>${t.sendQuestionStep}</a></div><p class="small-note">${t.donationNote}</p>`;
   if (index === 5) {
     const resourceCard = resource => `<a class="resource-card" href="${resource[3]}" target="_blank" rel="noopener noreferrer"><span class="resource-label">${resource[0]}</span><h3>${resource[1]}</h3><p>${resource[2]}</p><span class="resource-arrow" aria-hidden="true">↗</span></a>`;
     content += `<div class="resource-grid">${t.resources.map(resourceCard).join('')}${t.newResources.slice(0, 3).map(resourceCard).join('')}<div class="resource-with-disclaimer">${resourceCard(t.newResources[3])}<p>${t.revengeDisclaimer}</p></div></div><p class="small-note">${t.guideNote}</p>`;
@@ -242,11 +306,12 @@ function renderSections() {
 function showPage() {
   const requestedPage = window.location.hash.slice(1) || 'home';
   const pageExists = [...document.querySelectorAll('.page-view')].some(view => view.dataset.page === requestedPage);
-  const page = pageExists ? requestedPage : 'home';
+  if (requestedPage === 'send-question' && !donationConfirmed && !donationGate.open) donationGate.showModal();
+  const page = pageExists && (requestedPage !== 'send-question' || donationConfirmed) ? requestedPage : 'home';
   document.querySelectorAll('.page-view').forEach(view => {
     const active = view.dataset.page === page;
     view.classList.toggle('is-active', active);
-    if (view.matches('.content-section')) view.hidden = !active;
+    if (view.matches('.content-section') || view.dataset.page === 'send-question') view.hidden = !active;
   });
   document.querySelectorAll('.main-nav a').forEach(link => {
     if (link.hash === `#${page}`) link.setAttribute('aria-current', 'page');
@@ -256,6 +321,92 @@ function showPage() {
     history.replaceState(null, '', `${window.location.pathname}${window.location.search}#home`);
   }
   window.scrollTo(0, 0);
+}
+
+function openDonationGate() {
+  donationConfirmed = false;
+  if (window.location.hash !== '#send-question') history.pushState(null, '', '#send-question');
+  $('#gate-locked-message').hidden = true;
+  if (!donationGate.open) donationGate.showModal();
+  showPage();
+}
+
+function bytesToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function submitQuestion(event) {
+  event.preventDefault();
+  const t = translations[language];
+  if (!donationConfirmed) {
+    $('#question-status').textContent = t.questionGateClosed;
+    $('#question-status').hidden = false;
+    openDonationGate();
+    return;
+  }
+
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const proof = data.get('proof');
+  const status = $('#question-status');
+  const submit = $('#question-submit');
+  let userError = null;
+  const allowedTypes = ['application/pdf', 'image/avif', 'image/gif', 'image/jpeg', 'image/png', 'image/webp'];
+  if (!(proof instanceof File) || !proof.size || !allowedTypes.includes(proof.type)) {
+    status.textContent = t.questionInvalidFile;
+    status.hidden = false;
+    return;
+  }
+  if (proof.size > 3 * 1024 * 1024) {
+    status.textContent = t.questionTooLarge;
+    status.hidden = false;
+    return;
+  }
+
+  status.hidden = true;
+  submit.disabled = true;
+  submit.textContent = t.questionSending;
+  try {
+    const response = await fetch('/api/send-question', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: data.get('name'),
+        email: data.get('email'),
+        readingType: data.get('readingType'),
+        question: data.get('question'),
+        website: data.get('website'),
+        proof: { name: proof.name, type: proof.type, content: bytesToBase64(await proof.arrayBuffer()) }
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const errorKey = result.error === 'file_too_large' ? 'questionTooLarge' :
+        result.error === 'invalid_file' ? 'questionInvalidFile' : 'questionError';
+      userError = t[errorKey];
+      throw new Error(t[errorKey]);
+    }
+    form.reset();
+    status.textContent = t.questionSuccess;
+    status.hidden = false;
+    const fallback = $('#question-fallback');
+    fallback.href = result.fallbackUrl;
+    fallback.hidden = !result.fallbackUrl;
+    fallback.focus();
+  } catch (error) {
+    console.error('Question submission failed:', error);
+    status.textContent = userError || t.questionError;
+    status.hidden = false;
+  } finally {
+    submit.disabled = false;
+    submit.textContent = t.questionSubmit;
+  }
 }
 
 function renderChat() {
@@ -357,10 +508,22 @@ document.addEventListener('click', event => {
   const lang = event.target.closest('[data-lang]');
   const image = event.target.closest('[data-image]');
   const chat = event.target.closest('[data-chat]');
+  const sendQuestion = event.target.closest('[data-send-question]');
   if (lang) setLanguage(lang.dataset.lang);
   if (image) { lightboxIndex = Number(image.dataset.image); $('#lightbox-img').classList.remove('zoomed'); updateLightbox(); lightbox.showModal(); }
   if (chat) askChat(chat.dataset.chat);
+  if (sendQuestion) { event.preventDefault(); openDonationGate(); }
 });
+donationGate.addEventListener('cancel', event => event.preventDefault());
+donationGate.querySelector('[data-gate-no]').addEventListener('click', () => { $('#gate-locked-message').hidden = false; });
+donationGate.querySelector('[data-gate-yes]').addEventListener('click', () => {
+  donationConfirmed = true;
+  $('#gate-locked-message').hidden = true;
+  donationGate.close();
+  showPage();
+  $('#question-name').focus();
+});
+$('#question-form').addEventListener('submit', submitQuestion);
 window.addEventListener('hashchange', showPage);
 $('.close-lightbox').addEventListener('click', () => lightbox.close());
 $('#zoom-button').addEventListener('click', () => { $('#lightbox-img').classList.toggle('zoomed'); updateLightbox(); });

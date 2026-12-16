@@ -24,6 +24,7 @@
       <a href="#proof" data-i18n="navProof">Real Readings</a>
       <a href="#pricing" data-i18n="navPricing">Pricing &amp; Donations</a>
       <a href="#soul-care" data-i18n="navSoul">Soul Care</a>
+      <a href="#send-question" data-send-question data-i18n="sendQuestion">Send Your Question</a>
     </nav>
     <div class="header-right">
       <div class="languages" role="group" data-i18n-aria="languageLabel" aria-label="Choose language">
@@ -42,7 +43,10 @@
         <h1 id="hero-title"><span data-i18n="heroTitle1">The truth is</span><br><em data-i18n="heroTitle2">your power.</em></h1>
         <p class="hero-description" data-i18n="heroDescription">No predictions. No sugarcoating. Just honest readings that bring you back to the one place you can change anything: right here, right now.</p>
         <div class="hero-actions">
-          <a class="button button-gold" href="https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09" target="_blank" rel="noopener noreferrer"><span data-i18n="heroCta">Get Your Reading Now (Pay What You Can)</span><span aria-hidden="true">↗</span></a>
+          <div class="question-cta-stack">
+            <a class="button button-gold" href="https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09" target="_blank" rel="noopener noreferrer"><span data-i18n="heroCta">Get Your Reading Now (Pay What You Can)</span><span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#send-question" data-send-question data-i18n="sendQuestionStep">Step 2: Send Your Question</a>
+          </div>
           <a class="text-link" href="#hub"><span data-i18n="explore">Explore the lunar hub</span> <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-signature"><span class="signature-star">✳</span><span data-i18n="heroSignature">LONG-TIME PRACTITIONER<br>DIRECT. INTUITIVE. UNFILTERED.</span></div>
@@ -75,12 +79,47 @@
       </div>
     </section>
     <div id="reading-sections"></div>
+    <section id="send-question" data-page="send-question" class="question-page wrap page-view" aria-labelledby="question-title" hidden>
+      <div class="dialog-intro">
+        <p class="eyebrow"><span class="spark">✦</span> <span data-i18n="questionEyebrow">YOUR READING · STEP 2</span></p>
+        <h2 id="question-title" data-i18n="questionTitle">Send Your Question</h2>
+        <p class="dialog-lead" data-i18n="questionIntro">Share what is happening in the present, and attach your proof of donation.</p>
+      </div>
+      <form id="question-form" class="question-form">
+        <label for="question-name" data-i18n="questionName">Name / Pseudo</label>
+        <input id="question-name" name="name" type="text" maxlength="160" autocomplete="name" required>
+        <label for="question-email" data-i18n="questionEmail">Your Email (to receive your reading)</label>
+        <input id="question-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label for="question-type" data-i18n="questionType">Reading Type</label>
+        <select id="question-type" name="readingType" required>
+          <option value="tarot" data-i18n="typeTarot">Tarot — Unspoken Blocks</option>
+          <option value="oracle" data-i18n="typeOracle">Oracle — Clarity &amp; Solutions</option>
+          <option value="energy" data-i18n="typeEnergy">Direct Energy — No Cards</option>
+        </select>
+        <label for="question-proof" data-i18n="questionProof">Proof of Donation (Mandatory Attachment)</label>
+        <input id="question-proof" name="proof" type="file" accept="image/*,.pdf" required>
+        <p class="form-help" data-i18n="questionProofHelp">Please attach your proof of donation — Stripe receipt screenshot or PDF, thank you.</p>
+        <label for="question-message" data-i18n="questionMessage">Your Question / Current Situation</label>
+        <textarea id="question-message" name="question" rows="6" maxlength="5000" required data-i18n-placeholder="questionPlaceholder" placeholder="Please focus on what is happening now; readings do not predict the future."></textarea>
+        <div class="question-honeypot" aria-hidden="true">
+          <label for="question-website">Website</label>
+          <input id="question-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button id="question-submit" class="button button-gold" type="submit" data-i18n="questionSubmit">Send Your Question</button>
+        <p id="question-status" class="question-status" role="status" aria-live="polite" hidden></p>
+        <a id="question-fallback" class="text-link question-fallback" hidden data-i18n="questionFallback">If needed, contact us using your email app.</a>
+      </form>
+      <nav class="page-navigation" data-i18n-aria="navLabel" aria-label="Page navigation">
+        <a class="page-link" href="#hub" data-i18n="pageBack">← Back to Lunar Hub / Home</a>
+      </nav>
+    </section>
     <section class="closing wrap page-view" data-page="home">
       <span class="closing-symbol" aria-hidden="true">☾ ✦ ☽</span>
       <p class="eyebrow" data-i18n="closingEyebrow">YOUR NEXT CHAPTER STARTS NOW</p>
       <h2><span data-i18n="closingTitle">Ready for the</span> <em data-i18n="closingEm">real thing?</em></h2>
       <p data-i18n="closingText">Clarity isn't always comfortable. But it changes everything.</p>
       <a class="button button-gold" href="https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09" target="_blank" rel="noopener noreferrer"><span data-i18n="request">Request a reading / Donate</span><span aria-hidden="true">↗</span></a>
+      <a class="button button-outline" href="#send-question" data-send-question data-i18n="sendQuestionStep">Step 2: Send Your Question</a>
     </section>
   </main>
   <footer class="site-footer wrap"><a class="footer-brand" href="#home">DAISY B <span>✳</span></a><p data-i18n="footer">Tarot, energy &amp; the courage to see clearly.</p><span data-i18n="footerNote">MADE FOR THE PRESENT MOMENT</span></footer>
@@ -88,6 +127,21 @@
   <dialog id="lightbox" class="lightbox" aria-label="Reading image">
     <div class="lightbox-bar"><span id="lightbox-caption"></span><div><button id="zoom-button" class="icon-button" type="button" data-i18n-aria="zoom" aria-label="Zoom image">＋</button><button class="icon-button close-lightbox" type="button" data-i18n-aria="close" aria-label="Close">✕</button></div></div>
     <div class="lightbox-image"><img id="lightbox-img" alt=""></div>
+  </dialog>
+
+  <dialog id="donation-gate" class="donation-gate" aria-labelledby="donation-gate-title">
+    <div class="gate-content">
+      <p class="eyebrow"><span class="spark">✦</span> <span data-i18n="gateEyebrow">ONE MOMENT BEFORE YOU CONTINUE</span></p>
+      <h2 id="donation-gate-title" data-i18n="gateQuestion">Before sending your question: Did you complete your donation?</h2>
+      <div class="gate-actions">
+        <button class="button button-outline" type="button" data-gate-no data-i18n="gateNo">No, not yet</button>
+        <button class="button button-gold" type="button" data-gate-yes data-i18n="gateYes">Yes, I donated</button>
+      </div>
+      <div id="gate-locked-message" class="gate-locked-message" hidden>
+        <p data-i18n="gateLocked">A donation (from €0 / pay what you can via Stripe) must be completed before you can submit your question.</p>
+        <a class="button button-gold" href="https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09" target="_blank" rel="noopener noreferrer" data-i18n="gateDonate">Donate Now on Stripe ↗</a>
+      </div>
+    </div>
   </dialog>
 
   <div class="chat-widget">
