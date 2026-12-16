@@ -76,15 +76,20 @@ async function handler(req, res) {
       }),
       signal: AbortSignal.timeout(25000)
     });
-    if (!response.ok) {
-      const details = await response.json().catch(() => ({}));
-      const message = details.error?.message;
-      console.error(`Anthropic request failed with status ${response.status}`);
-      return reply(res, 502, {
-        error: `Anthropic request failed (HTTP ${response.status})${typeof message === 'string' ? `: ${message.slice(0, 250)}` : '. Check the API key, model, and Vercel function logs.'}`
-      });
+    const responseText = await response.text();
+    let data;
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      data = null;
     }
-    const data = await response.json();
+    if (!response.ok) {
+      const message = data?.error?.message || data?.message || responseText.trim() ||
+        response.statusText || 'Anthropic returned an empty error response.';
+      console.error(`Anthropic request failed with status ${response.status}: ${message}`);
+      return reply(res, response.status, { error: message, status: response.status });
+    }
+    if (!data) throw new Error(`Anthropic returned invalid JSON (HTTP ${response.status}): ${responseText}`);
     const text = Array.isArray(data.content)
       ? data.content.filter(block => block.type === 'text' && typeof block.text === 'string').map(block => block.text).join('\n').trim()
       : '';
@@ -94,8 +99,13 @@ async function handler(req, res) {
     }
     return reply(res, 200, { reply: text });
   } catch (error) {
-    console.error('Anthropic request failed:', error.name);
-    return reply(res, 502, { error: `Could not connect to Anthropic (${error.name || 'network error'}). Check the Vercel function logs and try again.` });
+    const message = error instanceof Error ? error.message : String(error);
+    console.error('Anthropic request failed:', message);
+    return reply(res, 502, {
+      error: message,
+      status: 502,
+      ...(error?.code ? { code: error.code } : {})
+    });
   }
 }
 

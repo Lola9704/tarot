@@ -165,7 +165,7 @@ const additions = {
     heroCta: 'Get Your Reading Now (Pay What You Can)', archiveCta: 'See All Full Readings on Google Drive', nextCta: 'Be Next — Request Your Reading',
     pricingTitle: 'Pricing & Sacred Donation', stepsTitle: 'How it works', steps: ['Choose your donation via Stripe.', 'Send your question and context.', 'Receive your unfiltered Tarot & Oracle reading.'],
     stepsNote: 'After donating, return here and use Send Your Question to submit your details and receipt. Payment options are configured at Stripe checkout.',
-    chatPrivacy: 'AI assistant powered by Anthropic. Messages are sent to Anthropic; please do not share sensitive information.', typing: 'The lunar assistant is thinking…', chatError: 'The assistant is unavailable right now. Please try again later. You can still use the donation and archive links below.',
+    chatPrivacy: 'AI assistant powered by Anthropic. Messages are sent to Anthropic; please do not share sensitive information.', typing: 'The lunar assistant is thinking…',
     ritualTitle: 'A practical cord-cutting ritual', ritualIntro: 'A symbolic exercise for letting go. Keep it simple:',
     ritualSteps: ["Write the person's name multiple times on a piece of paper.", 'Place the paper in a sealed, clearly labelled container with vinegar.', 'Keep it in the refrigerator for a few days — 3 days maximum.', 'Remove and cut the paper to symbolically sever the tie, then dispose of it safely.'],
     ritualNote: 'Keep the container away from food and children. This is a personal symbolic practice, not a way to control someone else.',
@@ -204,7 +204,7 @@ const additions = {
     heroCta: 'Demandez votre lecture (don libre)', archiveCta: 'Voir toutes les lectures sur Google Drive', nextCta: 'À votre tour — Demander une lecture',
     pricingTitle: 'Tarifs & don sacré', stepsTitle: 'Comment ça marche', steps: ['Choisissez votre don via Stripe.', 'Envoyez votre question et son contexte.', 'Recevez votre lecture de Tarot & Oracle sans filtre.'],
     stepsNote: "Après votre don, revenez ici et utilisez « Envoyer votre question » pour transmettre vos coordonnées et votre reçu. Les options de paiement se configurent sur Stripe.",
-    chatPrivacy: 'Assistant IA propulsé par Anthropic. Les messages sont envoyés à Anthropic. Ne partagez pas de données sensibles.', typing: "L’assistant lunaire réfléchit…", chatError: "L’assistant est indisponible pour le moment. Réessayez plus tard. Les liens de don et d’archives restent disponibles ci-dessous.",
+    chatPrivacy: 'Assistant IA propulsé par Anthropic. Les messages sont envoyés à Anthropic. Ne partagez pas de données sensibles.', typing: "L’assistant lunaire réfléchit…",
     ritualTitle: 'Un rituel pratique pour couper les liens', ritualIntro: 'Un exercice symbolique pour lâcher prise. Faites simple :',
     ritualSteps: ["Écrivez plusieurs fois le nom de la personne sur un papier.", 'Placez le papier avec du vinaigre dans un récipient fermé et clairement étiqueté.', 'Gardez-le au réfrigérateur quelques jours — 3 jours maximum.', 'Retirez et découpez le papier pour couper symboliquement le lien, puis jetez-le sans risque.'],
     ritualNote: "Gardez le récipient loin des aliments et des enfants. C’est une pratique personnelle symbolique, pas un moyen de contrôler autrui.",
@@ -243,7 +243,7 @@ const additions = {
     heroCta: 'Solicita tu lectura ahora (aporta lo que puedas)', archiveCta: 'Ver todas las lecturas en Google Drive', nextCta: 'Te toca — Solicita tu lectura',
     pricingTitle: 'Precios y donación sagrada', stepsTitle: 'Cómo funciona', steps: ['Elige tu donación mediante Stripe.', 'Envía tu pregunta y su contexto.', 'Recibe tu lectura de Tarot y Oráculo sin filtros.'],
     stepsNote: 'Después de donar, vuelve aquí y usa « Enviar tu pregunta » para mandar tus datos y el comprobante. Las opciones de pago se configuran en Stripe.',
-    chatPrivacy: 'Asistente de IA de Anthropic. Los mensajes se envían a Anthropic. No compartas información sensible.', typing: 'El asistente lunar está pensando…', chatError: 'El asistente no está disponible ahora. Inténtalo más tarde. Los enlaces de donación y archivo siguen disponibles abajo.',
+    chatPrivacy: 'Asistente de IA de Anthropic. Los mensajes se envían a Anthropic. No compartas información sensible.', typing: 'El asistente lunar está pensando…',
     ritualTitle: 'Un ritual práctico para cortar lazos', ritualIntro: 'Un ejercicio simbólico para soltar. Sin complicaciones:',
     ritualSteps: ['Escribe varias veces el nombre de la persona en un papel.', 'Coloca el papel con vinagre en un recipiente cerrado y claramente etiquetado.', 'Guárdalo en el refrigerador unos días: 3 días como máximo.', 'Saca y corta el papel para cortar el lazo simbólicamente; después deséchalo de forma segura.'],
     ritualNote: 'Mantén el recipiente lejos de los alimentos y de los niños. Es una práctica simbólica personal, no una forma de controlar a otra persona.',
@@ -403,8 +403,8 @@ function renderChat() {
   container.replaceChildren();
   chatHistory.forEach(item => {
     const message = document.createElement('div');
-    message.className = `message ${item.type === 'user' ? 'user' : 'bot'}`;
-    const text = item.type === 'user' ? (item.key ? t[item.key] : item.text) : item.key === 'reflection' ? t.drawIntro + t.reflections[item.index] : item.key === 'error' ? translations[language].chatError : item.text || t[item.key];
+    message.className = `message ${item.type === 'user' ? 'user' : item.type === 'error' ? 'error' : 'bot'}`;
+    const text = item.type === 'user' ? (item.key ? t[item.key] : item.text) : item.key === 'reflection' ? t.drawIntro + t.reflections[item.index] : item.key === 'error' ? item.text : item.text || t[item.key];
     appendSafeLinks(message, text);
     container.append(message);
   });
@@ -484,14 +484,20 @@ async function askChat(key, userText) {
     } catch {
       result = { error: responseText.trim() || `The server returned HTTP ${response.status} without a JSON response.` };
     }
-    if (!response.ok) throw new Error(result.error || `Chat request failed (HTTP ${response.status}).`);
+    if (!response.ok) {
+      const status = Number.isInteger(result.status) ? result.status : response.status;
+      const message = typeof result.error === 'string' && result.error.trim()
+        ? result.error
+        : response.statusText || 'The server returned an empty error response.';
+      throw new Error(`HTTP ${status}: ${message}`);
+    }
     if (typeof result.reply !== 'string' || !result.reply.trim() || result.reply.length > 4000) throw new Error('Invalid chat response');
     messages.push({ role: 'user', content: text }, { role: 'assistant', content: result.reply });
     if (messages.length > 18) messages.splice(0, messages.length - 18);
     chatHistory.push({ type: 'bot', text: result.reply });
   } catch (error) {
     console.error('Lunar assistant request failed:', error);
-    chatHistory.push({ type: 'bot', text: `${translations[language].chatError}\n${error.message || ''}`.trim() });
+    chatHistory.push({ type: 'error', key: 'error', text: error.message || String(error) });
   } finally {
     chatBusy = false;
     renderChat();
