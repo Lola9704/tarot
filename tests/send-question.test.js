@@ -57,7 +57,7 @@ test('requires a valid question, supported reading type, and donation proof', as
 
 test('emails the question and attachment through Resend without exposing the recipient in the page', async () => {
   process.env.RESEND_API_KEY = 'test-resend-key';
-  delete process.env.QUESTION_RECIPIENT;
+  process.env.QUESTION_RECIPIENT = 'attacker@example.test';
   process.env.QUESTION_FROM_EMAIL = 'Daisy <verified@example.test>';
   global.fetch = async (url, options) => {
     assert.equal(url, 'https://api.resend.com/emails');
@@ -79,7 +79,7 @@ test('emails the question and attachment through Resend without exposing the rec
 test('parses multipart form data and sends the uploaded proof file', async () => {
   process.env.RESEND_API_KEY = 'test-resend-key';
   process.env.QUESTION_FROM_EMAIL = 'Daisy <verified@example.test>';
-  delete process.env.QUESTION_RECIPIENT;
+  process.env.QUESTION_RECIPIENT = 'attacker@example.test';
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   const boundary = 'tarot-test-boundary';
   const fields = [
@@ -121,5 +121,12 @@ test('parses multipart form data and sends the uploaded proof file', async () =>
 test('rejects cross-origin requests and reports missing delivery configuration', async () => {
   assert.equal((await invoke(validPayload(), { headers: { host: 'example.test', origin: 'https://attacker.test' } })).status, 403);
   delete process.env.RESEND_API_KEY;
-  assert.equal((await invoke(validPayload(), { headers: { host: 'example.test', origin: 'https://example.test', 'x-forwarded-for': '198.51.100.18' } })).status, 503);
+  const missingKey = await invoke(validPayload(), { headers: { host: 'example.test', origin: 'https://example.test', 'x-forwarded-for': '198.51.100.18' } });
+  assert.equal(missingKey.status, 503);
+  assert.match(missingKey.body.error, /RESEND_API_KEY/);
+  process.env.RESEND_API_KEY = 'test-resend-key';
+  delete process.env.QUESTION_FROM_EMAIL;
+  const missingSender = await invoke(validPayload(), { headers: { host: 'example.test', origin: 'https://example.test', 'x-forwarded-for': '198.51.100.20' } });
+  assert.equal(missingSender.status, 503);
+  assert.match(missingSender.body.error, /QUESTION_FROM_EMAIL/);
 });

@@ -4,13 +4,13 @@ const handler = require('../api/chat');
 
 const originalFetch = global.fetch;
 const originalKey = process.env.ANTHROPIC_API_KEY;
-const originalModel = process.env.ANTHROPIC_MODEL;
+const originalModel = process.env.CLAUDE_MODEL;
 after(() => {
   global.fetch = originalFetch;
   if (originalKey === undefined) delete process.env.ANTHROPIC_API_KEY;
   else process.env.ANTHROPIC_API_KEY = originalKey;
-  if (originalModel === undefined) delete process.env.ANTHROPIC_MODEL;
-  else process.env.ANTHROPIC_MODEL = originalModel;
+  if (originalModel === undefined) delete process.env.CLAUDE_MODEL;
+  else process.env.CLAUDE_MODEL = originalModel;
 });
 
 const event = payload => ({ httpMethod: 'POST', body: JSON.stringify(payload) });
@@ -39,7 +39,7 @@ test('requires a server-side key and valid conversation', async () => {
 
 test('sends bounded conversation and selected language to Anthropic without exposing the key', async () => {
   process.env.ANTHROPIC_API_KEY = 'test-key';
-  process.env.ANTHROPIC_MODEL = 'test-model';
+  process.env.CLAUDE_MODEL = 'test-model';
   global.fetch = async (url, options) => {
     assert.equal(url, 'https://api.anthropic.com/v1/messages');
     assert.equal(options.headers['x-api-key'], 'test-key');
@@ -58,9 +58,9 @@ test('sends bounded conversation and selected language to Anthropic without expo
 
 test('uses a current default model when no model override is configured', async () => {
   process.env.ANTHROPIC_API_KEY = 'test-key';
-  delete process.env.ANTHROPIC_MODEL;
+  delete process.env.CLAUDE_MODEL;
   global.fetch = async (url, options) => {
-    assert.equal(JSON.parse(options.body).model, 'claude-sonnet-4-5-20250929');
+    assert.equal(JSON.parse(options.body).model, 'claude-sonnet-4-6');
     return { ok: true, json: async () => ({ content: [{ type: 'text', text: 'Bonjour.' }] }) };
   };
   const response = await invoke({ method: 'POST', body: event(question).body });

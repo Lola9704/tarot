@@ -1,3 +1,5 @@
+// Vercel Project Settings > Environment Variables:
+// ANTHROPIC_API_KEY (required) and CLAUDE_MODEL (optional; defaults to claude-sonnet-4-6).
 const API_URL = 'https://api.anthropic.com/v1/messages';
 const STRIPE_URL = 'https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09';
 const DRIVE_URL = 'https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz';
@@ -67,7 +69,7 @@ async function handler(req, res) {
         'x-api-key': process.env.ANTHROPIC_API_KEY
       },
       body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5-20250929',
+        model: process.env.CLAUDE_MODEL || 'claude-sonnet-4-6',
         max_tokens: 500,
         system,
         messages: payload.messages

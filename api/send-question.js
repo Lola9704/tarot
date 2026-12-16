@@ -1,6 +1,9 @@
+// Vercel Project Settings > Environment Variables:
+// RESEND_API_KEY and QUESTION_FROM_EMAIL (for example onboarding@resend.dev before
+// domain verification, or energytherapy@agraal.org once verified on Resend).
 const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const MAX_REQUEST_BYTES = 4.25 * 1024 * 1024;
-const DEFAULT_QUESTION_RECIPIENT = 'clenella@gmail.com';
+const QUESTION_RECIPIENT = 'clenella@gmail.com';
 const ALLOWED_TYPES = new Set([
   'application/pdf',
   'image/avif',
@@ -197,10 +200,14 @@ async function handler(req, res) {
 
   if (isRateLimited(getClientKey(req))) return respond(res, 429, { error: 'rate_limited' });
   const { RESEND_API_KEY, QUESTION_FROM_EMAIL } = process.env;
-  const QUESTION_RECIPIENT = process.env.QUESTION_RECIPIENT || DEFAULT_QUESTION_RECIPIENT;
-  if (!RESEND_API_KEY || !QUESTION_FROM_EMAIL ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(QUESTION_RECIPIENT)) {
-    return respond(res, 503, { error: 'Email delivery is not configured. Set RESEND_API_KEY and QUESTION_FROM_EMAIL in Vercel Environment Variables, then redeploy.' });
+  const missingVariables = [
+    !RESEND_API_KEY && 'RESEND_API_KEY',
+    !QUESTION_FROM_EMAIL && 'QUESTION_FROM_EMAIL'
+  ].filter(Boolean);
+  if (missingVariables.length) {
+    return respond(res, 503, {
+      error: `Email delivery is not configured. Add ${missingVariables.join(' and ')} to Vercel Project Settings > Environment Variables, then redeploy.`
+    });
   }
 
   const readingType = { tarot: 'Tarot — Unspoken Blocks', oracle: 'Oracle — Clarity & Solutions', energy: 'Direct Energy — No Cards' }[payload.readingType];
