@@ -1,18 +1,26 @@
 // Vercel Project Settings > Environment Variables:
 // RESEND_API_KEY and QUESTION_FROM_EMAIL (for example onboarding@resend.dev before
 // domain verification, or energytherapy@agraal.org once verified on Resend).
-const MAX_FILE_BYTES = 3 * 1024 * 1024;
-const MAX_REQUEST_BYTES = 4.25 * 1024 * 1024;
-const QUESTION_RECIPIENT = 'clenella@gmail.com';
-const ALLOWED_TYPES = new Set([
-  'application/pdf',
-  'image/avif',
-  'image/gif',
-  'image/jpeg',
-  'image/png',
-  'image/webp'
-]);
-const READING_TYPES = new Set(['tarot', 'oracle', 'energy']);
+const MAX_REQUEST_BYTES = 16 * 1024;
+const QUESTION_RECIPIENT = 'business@agraal.org';
+const READING_OPTIONS = Object.freeze({
+  'block-check': {
+    label: 'Block Check — $50',
+    paymentUrl: 'https://buy.stripe.com/5kQfZaeOM5x2fBL9mvg7e0a'
+  },
+  'unspoken-blocks': {
+    label: 'Unspoken Blocks Reading — $75',
+    paymentUrl: 'https://buy.stripe.com/6oU00ccGEbVqblv9mvg7e0b'
+  },
+  'deep-clarity': {
+    label: 'Deep Clarity & Strategy — $150',
+    paymentUrl: 'https://buy.stripe.com/3cI5kw3644sYblv2Y7g7e0c'
+  },
+  'sliding-scale': {
+    label: 'Sliding-scale / Pay-what-you-need donation (low budget)',
+    paymentUrl: 'https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09'
+  }
+});
 const rateLimits = new Map();
 
 function respond(res, status, payload) {
@@ -42,62 +50,9 @@ async function readBody(req) {
   return Buffer.concat(chunks, length);
 }
 
-function parseMultipart(body, contentType) {
-  const boundaryMatch = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType);
-  if (!boundaryMatch) throw new Error('invalid_multipart');
-  const boundary = boundaryMatch[1] || boundaryMatch[2].trim();
-  if (!boundary || boundary.length > 200) throw new Error('invalid_multipart');
-
-  const delimiter = Buffer.from(`--${boundary}`);
-  const separator = Buffer.from('\r\n\r\n');
-  const fields = Object.create(null);
-  let cursor = body.indexOf(delimiter);
-  if (cursor !== 0) throw new Error('invalid_multipart');
-
-  while (cursor !== -1) {
-    cursor += delimiter.length;
-    if (body.subarray(cursor, cursor + 2).toString() === '--') break;
-    if (body.subarray(cursor, cursor + 2).toString() !== '\r\n') throw new Error('invalid_multipart');
-    const headersEnd = body.indexOf(separator, cursor + 2);
-    if (headersEnd === -1) throw new Error('invalid_multipart');
-    const headerText = body.toString('latin1', cursor + 2, headersEnd);
-    const disposition = /^content-disposition:\s*form-data;([^\r\n]+)$/im.exec(headerText);
-    if (!disposition) throw new Error('invalid_multipart');
-    const nameMatch = /\bname="([^"]+)"/i.exec(disposition[1]);
-    if (!nameMatch) throw new Error('invalid_multipart');
-
-    const contentStart = headersEnd + separator.length;
-    const nextDelimiter = body.indexOf(delimiter, contentStart);
-    if (nextDelimiter === -1 || nextDelimiter < 2) throw new Error('invalid_multipart');
-    const contentEnd = nextDelimiter - 2;
-    const name = nameMatch[1];
-    if (Object.hasOwn(fields, name)) throw new Error('invalid_multipart');
-    const filenameMatch = /\bfilename="([^"]*)"/i.exec(disposition[1]);
-    if (filenameMatch) {
-      const typeMatch = /^content-type:\s*([^\r\n]+)/im.exec(headerText);
-      fields[name] = {
-        name: filenameMatch[1],
-        type: typeMatch ? typeMatch[1].trim().toLowerCase() : 'application/octet-stream',
-        content: body.subarray(contentStart, contentEnd).toString('base64')
-      };
-    } else {
-      fields[name] = body.toString('utf8', contentStart, contentEnd);
-    }
-    cursor = nextDelimiter;
-  }
-  return fields;
-}
-
-function parseBody(body, contentType = '') {
-  if (Buffer.isBuffer(body)) {
-    if (/^multipart\/form-data\b/i.test(contentType)) return parseMultipart(body, contentType);
-    body = body.toString('utf8');
-  }
-  if (typeof body === 'string') {
-    if (/^multipart\/form-data\b/i.test(contentType)) return parseMultipart(Buffer.from(body, 'binary'), contentType);
-    return JSON.parse(body);
-  }
-  return body;
+function parseBody(body) {
+  if (Buffer.isBuffer(body)) body = body.toString('utf8');
+  return typeof body === 'string' ? JSON.parse(body) : body;
 }
 
 function getClientKey(req) {
@@ -121,40 +76,6 @@ function isRateLimited(key, now = Date.now()) {
   return false;
 }
 
-function validateProof(proof) {
-  if (!proof || typeof proof !== 'object' || typeof proof.name !== 'string' ||
-      typeof proof.type !== 'string' || typeof proof.content !== 'string' ||
-      !ALLOWED_TYPES.has(proof.type)) return { error: 'invalid_file' };
-  if (proof.content.length > Math.ceil(MAX_FILE_BYTES / 3) * 4 + 4) return { error: 'file_too_large' };
-  if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(proof.content)) {
-    return { error: 'invalid_file' };
-  }
-  const buffer = Buffer.from(proof.content, 'base64');
-  if (!buffer.length || buffer.length > MAX_FILE_BYTES || buffer.toString('base64') !== proof.content) {
-    return { error: buffer.length > MAX_FILE_BYTES ? 'file_too_large' : 'invalid_file' };
-  }
-  const signatures = {
-    'application/pdf': () => buffer.subarray(0, 5).toString() === '%PDF-',
-    'image/avif': () => buffer.length > 12 && buffer.toString('ascii', 4, 12).startsWith('ftyp') &&
-      /avif|avis/.test(buffer.toString('ascii', 8, 16)),
-    'image/gif': () => ['GIF87a', 'GIF89a'].includes(buffer.subarray(0, 6).toString()),
-    'image/jpeg': () => buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff,
-    'image/png': () => buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
-    'image/webp': () => buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP'
-  };
-  if (!signatures[proof.type]()) return { error: 'invalid_file' };
-  const extension = proof.type === 'application/pdf' ? '.pdf' :
-    proof.type === 'image/jpeg' ? '.jpg' :
-      proof.type === 'image/png' ? '.png' :
-        proof.type === 'image/gif' ? '.gif' :
-          proof.type === 'image/webp' ? '.webp' : '.avif';
-  return {
-    filename: `donation-proof${extension}`,
-    content: proof.content,
-    type: proof.type
-  };
-}
-
 async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -174,29 +95,26 @@ async function handler(req, res) {
   let payload;
   try {
     const body = await readBody(req);
-    payload = parseBody(body, req.headers['content-type'] || '');
+    payload = parseBody(body);
   } catch (error) {
-    if (error.code === 'request_too_large') return respond(res, 413, { error: 'The request exceeds the 4 MB upload limit.' });
-    return respond(res, 400, { error: 'The request body is invalid. Submit the form with all required fields and a proof attachment.' });
+    if (error.code === 'request_too_large') return respond(res, 413, { error: 'The request exceeds the size limit.' });
+    return respond(res, 400, { error: 'The request body is invalid. Submit an email, selected option, and question.' });
   }
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-    return respond(res, 400, { error: 'Please provide a valid name, email, reading type, and question.' });
+    return respond(res, 400, { error: 'Please provide an email, selected option, and question.' });
   }
   if (Buffer.byteLength(JSON.stringify(payload)) > MAX_REQUEST_BYTES) {
-    return respond(res, 413, { error: 'file_too_large' });
+    return respond(res, 413, { error: 'request_too_large' });
   }
   if (typeof payload.website === 'string' && payload.website.trim()) {
     return respond(res, 200, { ok: true });
   }
-  if (typeof payload.name !== 'string' || !payload.name.trim() || payload.name.length > 160 ||
-      typeof payload.email !== 'string' || payload.email.length > 254 ||
+  if (typeof payload.email !== 'string' || payload.email.length > 254 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) ||
       typeof payload.question !== 'string' || !payload.question.trim() || payload.question.length > 5000 ||
-      !READING_TYPES.has(payload.readingType)) {
+      typeof payload.readingOption !== 'string' || !Object.hasOwn(READING_OPTIONS, payload.readingOption)) {
     return respond(res, 400, { error: 'invalid_request' });
   }
-  const proof = validateProof(payload.proof);
-  if (proof.error) return respond(res, proof.error === 'file_too_large' ? 413 : 400, { error: proof.error });
 
   if (isRateLimited(getClientKey(req))) return respond(res, 429, { error: 'rate_limited' });
   const { RESEND_API_KEY, QUESTION_FROM_EMAIL } = process.env;
@@ -210,22 +128,21 @@ async function handler(req, res) {
     });
   }
 
-  const readingType = { tarot: 'Tarot — Unspoken Blocks', oracle: 'Oracle — Clarity & Solutions', energy: 'Direct Energy — No Cards' }[payload.readingType];
+  const readingOption = READING_OPTIONS[payload.readingOption];
   const request = {
     from: QUESTION_FROM_EMAIL,
     to: [QUESTION_RECIPIENT],
     ...(process.env.QUESTION_SEND_CONFIRMATION === 'true' ? { cc: [payload.email.trim()] } : {}),
     reply_to: payload.email.trim(),
-    subject: `New reading question — ${readingType}`,
+    subject: `New reading question — ${readingOption.label}`,
     text: [
-      `Name / Pseudo: ${payload.name.trim()}`,
       `Email: ${payload.email.trim()}`,
-      `Reading type: ${readingType}`,
+      `Selected option: ${readingOption.label}`,
+      `Stripe payment link: ${readingOption.paymentUrl}`,
       '',
       'Question / current situation:',
       payload.question.trim()
-    ].join('\n'),
-    attachments: [{ filename: proof.filename, content: proof.content }]
+    ].join('\n')
   };
 
   try {
@@ -244,10 +161,7 @@ async function handler(req, res) {
       console.error('Question email delivery failed with status:', response.status);
       return respond(res, 502, { error: `Email provider rejected the submission (HTTP ${response.status})${message}` });
     }
-    return respond(res, 200, {
-      ok: true,
-      fallbackUrl: `mailto:${QUESTION_RECIPIENT}`
-    });
+    return respond(res, 200, { ok: true });
   } catch (error) {
     console.error('Question email delivery failed:', error.name);
     return respond(res, 502, { error: `Could not connect to the email provider (${error.name || 'network error'}). Check the Vercel function logs and try again.` });
@@ -255,6 +169,5 @@ async function handler(req, res) {
 }
 
 module.exports = handler;
-module.exports.MAX_FILE_BYTES = MAX_FILE_BYTES;
 module.exports.rateLimits = rateLimits;
 module.exports.config = { api: { bodyParser: false } };

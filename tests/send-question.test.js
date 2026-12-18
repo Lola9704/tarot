@@ -32,30 +32,21 @@ function invoke(payload, overrides = {}) {
   return handler(req, res).then(() => ({ status: res.statusCode, headers: res.headers, body: res.body }));
 }
 
-const validPayload = () => ({
-  name: 'Luna',
+const validPayload = (overrides = {}) => ({
   email: 'reader@example.test',
-  readingType: 'tarot',
+  readingOption: 'block-check',
   question: 'What is happening in my current situation?',
-  proof: {
-    name: 'receipt.png',
-    type: 'image/png',
-    content: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).toString('base64')
-  }
+  ...overrides
 });
 
-test('requires a valid question, supported reading type, and donation proof', async () => {
-  const missingProof = validPayload();
-  delete missingProof.proof;
-  assert.equal((await invoke(missingProof)).status, 400);
-  assert.deepEqual((await invoke({ ...validPayload(), readingType: 'future-prediction' })).body, { error: 'invalid_request' });
-  assert.deepEqual((await invoke({ ...validPayload(), proof: { ...validPayload().proof, type: 'text/html' } })).body, { error: 'invalid_file' });
-  assert.deepEqual((await invoke({ ...validPayload(), proof: { ...validPayload().proof, content: Buffer.from('<script>').toString('base64') } })).body, { error: 'invalid_file' });
-  const oversized = { ...validPayload(), proof: { ...validPayload().proof, content: Buffer.alloc(handler.MAX_FILE_BYTES + 1).toString('base64') } };
-  assert.equal((await invoke(oversized)).status, 413);
+test('requires a valid email, selected option, and question without a receipt', async () => {
+  assert.deepEqual((await invoke({ readingOption: 'block-check', question: 'What is happening now?' })).body, { error: 'invalid_request' });
+  assert.deepEqual((await invoke(validPayload({ email: 'invalid' }))).body, { error: 'invalid_request' });
+  assert.deepEqual((await invoke(validPayload({ readingOption: 'future-prediction' }))).body, { error: 'invalid_request' });
+  assert.deepEqual((await invoke(validPayload({ question: '   ' }))).body, { error: 'invalid_request' });
 });
 
-test('emails the question and attachment through Resend without exposing the recipient in the page', async () => {
+test('emails the selected option and question to the business inbox through Resend', async () => {
   process.env.RESEND_API_KEY = 'test-resend-key';
   process.env.QUESTION_RECIPIENT = 'attacker@example.test';
   process.env.QUESTION_FROM_EMAIL = 'Daisy <verified@example.test>';
@@ -63,46 +54,55 @@ test('emails the question and attachment through Resend without exposing the rec
     assert.equal(url, 'https://api.resend.com/emails');
     assert.equal(options.headers.Authorization, 'Bearer test-resend-key');
     const body = JSON.parse(options.body);
-    assert.deepEqual(body.to, ['clenella@gmail.com']);
+    assert.deepEqual(body.to, ['business@agraal.org']);
     assert.equal(body.reply_to, 'reader@example.test');
-    assert.equal(body.attachments[0].filename, 'donation-proof.png');
-    assert.equal(body.attachments[0].content, validPayload().proof.content);
+    assert.equal(body.subject, 'New reading question — Block Check — $50');
+    assert.match(body.text, /Selected option: Block Check — \$50/);
+    assert.match(body.text, /https:\/\/buy\.stripe\.com\/5kQfZaeOM5x2fBL9mvg7e0a/);
+    assert.match(body.text, /What is happening in my current situation\?/);
+    assert.equal('attachments' in body, false);
     return { ok: true };
   };
   const result = await invoke(validPayload());
   assert.equal(result.status, 200);
-  assert.equal(result.body.ok, true);
-  assert.equal(result.body.fallbackUrl, 'mailto:clenella@gmail.com');
+  assert.deepEqual(result.body, { ok: true });
   assert.doesNotMatch(JSON.stringify(result.body), /test-resend-key/);
 });
 
-test('parses multipart form data and sends the uploaded proof file', async () => {
+test('maps each remaining paid tier to its Stripe checkout', async () => {
   process.env.RESEND_API_KEY = 'test-resend-key';
   process.env.QUESTION_FROM_EMAIL = 'Daisy <verified@example.test>';
-  process.env.QUESTION_RECIPIENT = 'attacker@example.test';
-  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-  const boundary = 'tarot-test-boundary';
-  const fields = [
-    ['name', 'Luna'],
-    ['email', 'reader@example.test'],
-    ['readingType', 'oracle'],
-    ['question', 'What is happening now?'],
-    ['website', '']
+  const options = [
+    ['unspoken-blocks', 'Unspoken Blocks Reading — $75', 'https://buy.stripe.com/6oU00ccGEbVqblv9mvg7e0b'],
+    ['deep-clarity', 'Deep Clarity & Strategy — $150', 'https://buy.stripe.com/3cI5kw3644sYblv2Y7g7e0c']
   ];
-  const chunks = fields.map(([name, value]) => Buffer.from(
-    `--${boundary}\r\nContent-Disposition: form-data; name="${name}"\r\n\r\n${value}\r\n`
-  ));
-  chunks.push(
-    Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="proof"; filename="receipt.png"\r\nContent-Type: image/png\r\n\r\n`),
-    png,
-    Buffer.from(`\r\n--${boundary}--\r\n`)
-  );
-  const request = Buffer.concat(chunks);
+  for (const [index, [readingOption, label, paymentUrl]] of options.entries()) {
+    global.fetch = async (url, request) => {
+      const body = JSON.parse(request.body);
+      assert.equal(body.subject, `New reading question — ${label}`);
+      assert.ok(body.text.includes(paymentUrl));
+      return { ok: true };
+    };
+    const result = await invoke(validPayload({ readingOption }), {
+      headers: {
+        host: 'example.test',
+        origin: 'https://example.test',
+        'x-forwarded-for': `198.51.100.${21 + index}`
+      }
+    });
+    assert.equal(result.status, 200);
+  }
+});
+
+test('accepts streamed JSON and includes the sliding-scale Stripe link', async () => {
+  process.env.RESEND_API_KEY = 'test-resend-key';
+  process.env.QUESTION_FROM_EMAIL = 'Daisy <verified@example.test>';
+  const request = Buffer.from(JSON.stringify(validPayload({ readingOption: 'sliding-scale' })));
   global.fetch = async (url, options) => {
     const body = JSON.parse(options.body);
-    assert.deepEqual(body.to, ['clenella@gmail.com']);
-    assert.match(body.text, /What is happening now\?/);
-    assert.equal(body.attachments[0].content, png.toString('base64'));
+    assert.deepEqual(body.to, ['business@agraal.org']);
+    assert.match(body.text, /Selected option: Sliding-scale \/ Pay-what-you-need donation \(low budget\)/);
+    assert.match(body.text, /https:\/\/buy\.stripe\.com\/00w14gfSQ8Je75fbuDg7e09/);
     return { ok: true };
   };
   const result = await invoke(undefined, {
@@ -111,7 +111,7 @@ test('parses multipart form data and sends the uploaded proof file', async () =>
     headers: {
       host: 'example.test',
       origin: 'https://example.test',
-      'content-type': `multipart/form-data; boundary=${boundary}`,
+      'content-type': 'application/json',
       'x-forwarded-for': '198.51.100.19'
     }
   });

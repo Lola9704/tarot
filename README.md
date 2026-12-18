@@ -10,15 +10,15 @@ The donation button opens the existing Stripe link. Configure and verify the pay
 
 ## Question submissions on Vercel
 
-Vercel automatically deploys `api/send-question.js` as `/api/send-question`. It accepts the form's native `multipart/form-data` upload, validates the mandatory image or PDF proof (up to 3 MB), and sends the question to `clenella@gmail.com` using Resend. Configure these environment variables in the Vercel project before accepting submissions:
+Vercel automatically deploys `api/send-question.js` as `/api/send-question`. It accepts the question form's JSON request and sends valid submissions to `business@agraal.org` using Resend. The form requires an email, a selected reading option, and a question; it does not collect payment proof or attachments. Configure these environment variables in the Vercel project before accepting submissions:
 
 - `RESEND_API_KEY`: a private Resend API key.
 - `QUESTION_FROM_EMAIL`: a sender address accepted by Resend, such as `onboarding@resend.dev` before domain verification or `energytherapy@agraal.org` once verified on Resend.
 - `QUESTION_SEND_CONFIRMATION`: optional; set to `true` to CC the sender on the submission email.
 
-Add the variables under **Vercel → Project Settings → Environment Variables**, select the production (and preview, if wanted) environments, then redeploy. The destination is fixed to `clenella@gmail.com`; the form sends the name, reply email, reading type, current-situation question, and proof attachment through Resend. The attachment is limited to 3 MB and supported image types or PDF. Delivery depends on correctly configured Resend credentials and a sender accepted by Resend. Submission confirmation includes a mail-app fallback link.
+Add the variables under **Vercel → Project Settings → Environment Variables**, select the production (and preview, if wanted) environments, then redeploy. The destination is fixed to `business@agraal.org`; the form sends the reply email, selected reading option, Stripe payment link, and current-situation question through Resend. Delivery depends on correctly configured Resend credentials and a sender accepted by Resend. Set `QUESTION_SEND_CONFIRMATION=true` to CC the sender on the submission email.
 
-The donation gate is a user confirmation, not payment verification. The server requires the proof attachment but does not independently verify a Stripe transaction. The endpoint applies same-origin checks, basic per-instance rate limiting, and attachment validation; configure additional rate limiting in Vercel or your edge provider for production abuse protection. Do not put mail credentials or the destination mailbox in browser code.
+Stripe payment links are provided beside each reading option; payment status is not checked by the question endpoint. The endpoint applies same-origin checks, a hidden honeypot field, a 16 KB request limit, and basic per-instance rate limiting; configure additional rate limiting in Vercel or your edge provider for production abuse protection. Do not put mail credentials in browser code.
 
 ## Live assistant
 

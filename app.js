@@ -143,25 +143,23 @@ const additions = {
     navLabel: 'Main navigation', navHub: 'Lunar Hub', navPhilosophy: 'Philosophy', navMethod: 'Methodology', navProof: 'Real Readings', navPricing: 'Pricing & Donations', navSoul: 'Soul Care', navCta: 'Book / Donate',
     pageBack: '← Back to Lunar Hub / Home', pagePrevious: '← Previous', pageNext: 'Next',
     sendQuestion: 'Send Your Question', sendQuestionStep: 'Step 2: Send Your Question',
-    gateEyebrow: 'ONE MOMENT BEFORE YOU CONTINUE', gateQuestion: 'Before sending your question: Did you complete your donation?',
-    gateNo: 'No, not yet', gateYes: 'Yes, I donated',
-    gateLocked: 'A donation (from €0 / pay what you can via Stripe) must be completed before you can submit your question.',
-    gateDonate: 'Donate Now on Stripe ↗',
     questionEyebrow: 'YOUR READING · STEP 2', questionTitle: 'Send Your Question',
-    questionIntro: 'Share what is happening in the present, and attach your proof of donation.',
-    questionName: 'Name / Pseudo', questionEmail: 'Your Email (to receive your reading)', questionType: 'Reading Type',
-    typeTarot: 'Tarot — Unspoken Blocks', typeOracle: 'Oracle — Clarity & Solutions', typeEnergy: 'Direct Energy — No Cards',
-    questionProof: 'Proof of Donation (Mandatory Attachment)',
-    questionProofHelp: 'Please attach your proof of donation — Stripe receipt screenshot or PDF, thank you.',
+    questionIntro: 'Share your email, choose a reading option, and tell us what is happening now.',
+    questionEmail: 'Your Email (to receive your reading)',
+    questionOptionLegend: 'Select your tier or option',
+    questionOptions: [
+      { value: 'block-check', label: 'Block Check — $50', paymentUrl: 'https://buy.stripe.com/5kQfZaeOM5x2fBL9mvg7e0a' },
+      { value: 'unspoken-blocks', label: 'Unspoken Blocks Reading — $75', paymentUrl: 'https://buy.stripe.com/6oU00ccGEbVqblv9mvg7e0b' },
+      { value: 'deep-clarity', label: 'Deep Clarity & Strategy — $150', paymentUrl: 'https://buy.stripe.com/3cI5kw3644sYblv2Y7g7e0c' },
+      { value: 'sliding-scale', label: 'Sliding-scale / Pay-what-you-need donation (low budget)', paymentUrl: STRIPE_URL }
+    ],
+    questionPaymentLink: 'Pay via Stripe',
     questionMessage: 'Your Question / Current Situation',
     questionPlaceholder: 'Please focus on what is happening now; readings do not predict the future.',
+    questionReassurance: 'No proof or screenshot needed — payments and receipts are handled automatically by Stripe.',
     questionSubmit: 'Send Your Question', questionSending: 'Sending securely…',
-    questionSuccess: 'Your question and donation proof have been sent. Thank you.',
-    questionFallback: 'If needed, contact us using your email app.',
+    questionSuccess: 'Sent — readings are delivered via email on Saturdays',
     questionError: 'We could not send your question. Please try again in a moment.',
-    questionTooLarge: 'Please choose an image or PDF smaller than 3 MB.',
-    questionInvalidFile: 'Please attach an image or PDF as proof of donation.',
-    questionGateClosed: 'Please confirm your donation before submitting your question.',
     heroCta: 'Get Your Reading Now (Pay What You Can)', archiveCta: 'See All Full Readings on Google Drive', nextCta: 'Be Next — Request Your Reading',
     pricingTitle: 'Pricing',
     pricingMostPopular: 'Most Popular',
@@ -189,26 +187,23 @@ const additions = {
     navLabel: 'Navigation principale', navHub: 'Portail lunaire', navPhilosophy: 'Philosophie', navMethod: 'Méthode', navProof: 'Lectures réelles', navPricing: 'Tarifs & dons', navSoul: "Soin de l'âme", navCta: 'Réserver / Donner',
     pageBack: '← Retour au portail lunaire / Accueil', pagePrevious: '← Précédent', pageNext: 'Suivant',
     sendQuestion: 'Envoyer votre question', sendQuestionStep: 'Étape 2 : Envoyer votre question',
-    gateEyebrow: 'UN INSTANT AVANT DE CONTINUER',
-    gateQuestion: "Avant d'envoyer votre question : Avez-vous effectué votre donation ?",
-    gateNo: 'Non, pas encore', gateYes: "Oui, j'ai fait un don",
-    gateLocked: 'Une donation (à partir de 0 € / selon vos moyens via Stripe) doit être effectuée avant de pouvoir envoyer votre question.',
-    gateDonate: 'Faire un don sur Stripe ↗',
     questionEyebrow: 'VOTRE LECTURE · ÉTAPE 2', questionTitle: 'Envoyer votre question',
-    questionIntro: 'Décrivez ce qui se passe dans le présent et joignez votre preuve de donation.',
-    questionName: 'Nom / Pseudo', questionEmail: 'Votre e-mail (pour recevoir votre lecture)', questionType: 'Type de lecture',
-    typeTarot: 'Tarot — Blocages inexprimés', typeOracle: 'Oracle — Clarté et solutions', typeEnergy: 'Énergie directe — Sans cartes',
-    questionProof: 'Preuve de donation (pièce jointe obligatoire)',
-    questionProofHelp: 'Veuillez joindre votre preuve de donation — capture du reçu Stripe ou PDF, merci.',
+    questionIntro: 'Indiquez votre e-mail, choisissez une lecture et décrivez ce qui se passe maintenant.',
+    questionEmail: 'Votre e-mail (pour recevoir votre lecture)',
+    questionOptionLegend: 'Choisissez votre formule ou option',
+    questionOptions: [
+      { value: 'block-check', label: 'Blocage ciblé — $50', paymentUrl: 'https://buy.stripe.com/5kQfZaeOM5x2fBL9mvg7e0a' },
+      { value: 'unspoken-blocks', label: 'Lecture des blocages inexprimés — $75', paymentUrl: 'https://buy.stripe.com/6oU00ccGEbVqblv9mvg7e0b' },
+      { value: 'deep-clarity', label: 'Clarté & stratégie approfondies — $150', paymentUrl: 'https://buy.stripe.com/3cI5kw3644sYblv2Y7g7e0c' },
+      { value: 'sliding-scale', label: 'Don à montant libre (petit budget)', paymentUrl: STRIPE_URL }
+    ],
+    questionPaymentLink: 'Payer sur Stripe',
     questionMessage: 'Votre question / situation actuelle',
     questionPlaceholder: "Concentrez-vous sur ce qui se passe maintenant ; les lectures ne prédisent pas l'avenir.",
+    questionReassurance: 'Aucune preuve ni capture d’écran requise — Stripe gère automatiquement les paiements et les reçus.',
     questionSubmit: 'Envoyer votre question', questionSending: 'Envoi sécurisé…',
-    questionSuccess: 'Votre question et votre preuve de donation ont été envoyées. Merci.',
-    questionFallback: 'Si besoin, contactez-nous avec votre application de messagerie.',
+    questionSuccess: 'Envoyé — les lectures sont envoyées par e-mail le samedi.',
     questionError: "Nous n'avons pas pu envoyer votre question. Veuillez réessayer dans un instant.",
-    questionTooLarge: 'Veuillez choisir une image ou un PDF de moins de 3 Mo.',
-    questionInvalidFile: 'Veuillez joindre une image ou un PDF comme preuve de donation.',
-    questionGateClosed: 'Veuillez confirmer votre donation avant d’envoyer votre question.',
     heroCta: 'Demandez votre lecture (don libre)', archiveCta: 'Voir toutes les lectures sur Google Drive', nextCta: 'À votre tour — Demander une lecture',
     pricingTitle: 'Tarifs',
     pricingMostPopular: 'Le plus populaire',
@@ -236,26 +231,23 @@ const additions = {
     navLabel: 'Navegación principal', navHub: 'Portal lunar', navPhilosophy: 'Filosofía', navMethod: 'Metodología', navProof: 'Lecturas reales', navPricing: 'Precios y donaciones', navSoul: 'Cuidado del alma', navCta: 'Reservar / Donar',
     pageBack: '← Volver al portal lunar / Inicio', pagePrevious: '← Anterior', pageNext: 'Siguiente',
     sendQuestion: 'Enviar tu pregunta', sendQuestionStep: 'Paso 2: Enviar tu pregunta',
-    gateEyebrow: 'UN MOMENTO ANTES DE CONTINUAR',
-    gateQuestion: 'Antes de enviar tu pregunta: ¿Ya realizaste tu donación?',
-    gateNo: 'No, todavía no', gateYes: 'Sí, ya doné',
-    gateLocked: 'Debes completar una donación (desde 0 € / aporta lo que puedas por Stripe) antes de enviar tu pregunta.',
-    gateDonate: 'Donar ahora en Stripe ↗',
     questionEyebrow: 'TU LECTURA · PASO 2', questionTitle: 'Enviar tu pregunta',
-    questionIntro: 'Cuéntanos qué está pasando en el presente y adjunta tu comprobante de donación.',
-    questionName: 'Nombre / Seudónimo', questionEmail: 'Tu correo (para recibir tu lectura)', questionType: 'Tipo de lectura',
-    typeTarot: 'Tarot — Bloqueos no expresados', typeOracle: 'Oráculo — Claridad y soluciones', typeEnergy: 'Energía directa — Sin cartas',
-    questionProof: 'Comprobante de donación (archivo obligatorio)',
-    questionProofHelp: 'Adjunta tu comprobante de donación — captura del recibo de Stripe o PDF, gracias.',
+    questionIntro: 'Indica tu correo, elige una lectura y cuéntanos qué ocurre ahora.',
+    questionEmail: 'Tu correo (para recibir tu lectura)',
+    questionOptionLegend: 'Selecciona tu tarifa u opción',
+    questionOptions: [
+      { value: 'block-check', label: 'Revisión de bloqueo — $50', paymentUrl: 'https://buy.stripe.com/5kQfZaeOM5x2fBL9mvg7e0a' },
+      { value: 'unspoken-blocks', label: 'Lectura de bloqueos no expresados — $75', paymentUrl: 'https://buy.stripe.com/6oU00ccGEbVqblv9mvg7e0b' },
+      { value: 'deep-clarity', label: 'Claridad profunda y estrategia — $150', paymentUrl: 'https://buy.stripe.com/3cI5kw3644sYblv2Y7g7e0c' },
+      { value: 'sliding-scale', label: 'Donación flexible (presupuesto ajustado)', paymentUrl: STRIPE_URL }
+    ],
+    questionPaymentLink: 'Pagar por Stripe',
     questionMessage: 'Tu pregunta / situación actual',
     questionPlaceholder: 'Enfócate en lo que ocurre ahora; las lecturas no predicen el futuro.',
+    questionReassurance: 'No necesitas comprobante ni captura — Stripe gestiona los pagos y recibos automáticamente.',
     questionSubmit: 'Enviar tu pregunta', questionSending: 'Enviando de forma segura…',
-    questionSuccess: 'Tu pregunta y comprobante de donación se han enviado. Gracias.',
-    questionFallback: 'Si lo necesitas, contáctanos desde tu aplicación de correo.',
+    questionSuccess: 'Enviado — las lecturas se entregan por email los sábados.',
     questionError: 'No se pudo enviar tu pregunta. Inténtalo de nuevo en un momento.',
-    questionTooLarge: 'Elige una imagen o PDF de menos de 3 MB.',
-    questionInvalidFile: 'Adjunta una imagen o PDF como comprobante de donación.',
-    questionGateClosed: 'Confirma tu donación antes de enviar tu pregunta.',
     heroCta: 'Solicita tu lectura ahora (aporta lo que puedas)', archiveCta: 'Ver todas las lecturas en Google Drive', nextCta: 'Te toca — Solicita tu lectura',
     pricingTitle: 'Precios',
     pricingMostPopular: 'Más popular',
@@ -284,14 +276,12 @@ Object.keys(translations).forEach(lang => Object.assign(translations[lang], addi
 
 let language = 'en';
 let lightboxIndex = 0;
-let donationConfirmed = false;
 const sectionIds = ['philosophy', 'methodology', 'present', 'proof', 'pricing', 'soul-care'];
 const chatHistory = [{ type: 'bot', key: 'welcome' }];
 const messages = [];
 let chatBusy = false;
 const $ = selector => document.querySelector(selector);
 const lightbox = $('#lightbox');
-const donationGate = $('#donation-gate');
 const external = (url, label, className = 'button button-outline') => `<a class="${className}" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
 
 function renderPortals() {
@@ -303,18 +293,29 @@ function renderPortals() {
     </a>`).join('');
 }
 
+function renderQuestionOptions() {
+  const options = $('#question-options');
+  const selected = options.querySelector('input:checked')?.value;
+  options.innerHTML = translations[language].questionOptions.map(option => `
+    <div class="question-option">
+      <input id="question-option-${option.value}" type="radio" name="readingOption" value="${option.value}" required${option.value === selected ? ' checked' : ''}>
+      <label for="question-option-${option.value}">${option.label}</label>
+      <a href="${option.paymentUrl}" target="_blank" rel="noopener noreferrer">${translations[language].questionPaymentLink}<span aria-hidden="true"> ↗</span></a>
+    </div>`).join('');
+}
+
 function renderSections() {
   const t = translations[language];
   $('#reading-sections').innerHTML = t.cards.map((card, index) => {
   let content = index === 4
-    ? `<div class="pricing-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${t.pricingTitle}</h2></div><div class="pricing-grid">${t.pricingTiers.map((tier, tierIndex) => `<article class="pricing-card${tier.popular ? ' pricing-card-popular' : ''}" aria-labelledby="pricing-tier-${tierIndex}"><div class="pricing-card-heading">${tier.popular ? `<span class="pricing-badge">${t.pricingMostPopular}</span>` : '<span class="pricing-badge pricing-badge-empty" aria-hidden="true"></span>'}<h3 id="pricing-tier-${tierIndex}">${tier.title}</h3><p class="pricing-price">${tier.price}</p></div><ul class="pricing-features">${tier.details.map(detail => `<li>${detail}</li>`).join('')}</ul>${external(tier.url, tier.cta, 'button button-gold pricing-cta')}</article>`).join('')}</div><aside class="pricing-community"><p>${t.pricingCommunity}</p><a class="text-link" href="#send-question" data-send-question>${t.pricingFormLink} <span aria-hidden="true">↗</span></a></aside><p class="pricing-delivery">${t.pricingDelivery}</p>`
+    ? `<div class="pricing-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${t.pricingTitle}</h2></div><div class="pricing-grid">${t.pricingTiers.map((tier, tierIndex) => `<article class="pricing-card${tier.popular ? ' pricing-card-popular' : ''}" aria-labelledby="pricing-tier-${tierIndex}"><div class="pricing-card-heading">${tier.popular ? `<span class="pricing-badge">${t.pricingMostPopular}</span>` : '<span class="pricing-badge pricing-badge-empty" aria-hidden="true"></span>'}<h3 id="pricing-tier-${tierIndex}">${tier.title}</h3><p class="pricing-price">${tier.price}</p></div><ul class="pricing-features">${tier.details.map(detail => `<li>${detail}</li>`).join('')}</ul>${external(tier.url, tier.cta, 'button button-gold pricing-cta')}</article>`).join('')}</div><aside class="pricing-community"><p>${t.pricingCommunity}</p><a class="text-link" href="#send-question">${t.pricingFormLink} <span aria-hidden="true">↗</span></a></aside><p class="pricing-delivery">${t.pricingDelivery}</p>`
     : `<div class="dialog-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${card.title}</h2><p class="dialog-lead">${card.lead}</p></div><div class="dialog-body">${card.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>`;
   if (index !== 4 && card.quote) content += `<blockquote class="dialog-quote">“${card.quote}”</blockquote>`;
   if (card.methods) content += `<div class="method-grid">${card.methods.map(method => `<article class="method-card"><span>${method[0]} / ✦</span><h3>${method[1]}</h3><p>${method[2]}</p></article>`).join('')}</div>`;
   if (index === 3) {
     content += `<div class="gallery">${readingImages.map((src, i) => `<button class="gallery-item" type="button" data-image="${i}"><img src="${src}" alt="" loading="lazy"><span>${t.readingImage} 0${i + 1}</span></button>`).join('')}</div>`;
     content += external(DRIVE_URL, t.archiveCta, 'button button-gold');
-    content += `<div class="dialog-cta"><h3>${t.proofCta}</h3><div class="question-cta-stack">${external(STRIPE_URL, t.nextCta, 'button button-gold')} <a class="button button-outline" href="#send-question" data-send-question>${t.sendQuestionStep}</a></div></div>`;
+    content += `<div class="dialog-cta"><h3>${t.proofCta}</h3><div class="question-cta-stack">${external(STRIPE_URL, t.nextCta, 'button button-gold')} <a class="button button-outline" href="#send-question">${t.sendQuestionStep}</a></div></div>`;
   }
   if (index === 5) {
     const resourceCard = resource => `<a class="resource-card" href="${resource[3]}" target="_blank" rel="noopener noreferrer"><span class="resource-label">${resource[0]}</span><h3>${resource[1]}</h3><p>${resource[2]}</p><span class="resource-arrow" aria-hidden="true">↗</span></a>`;
@@ -331,8 +332,7 @@ function renderSections() {
 function showPage() {
   const requestedPage = window.location.hash.slice(1) || 'home';
   const pageExists = [...document.querySelectorAll('.page-view')].some(view => view.dataset.page === requestedPage);
-  if (requestedPage === 'send-question' && !donationConfirmed && !donationGate.open) donationGate.showModal();
-  const page = pageExists && (requestedPage !== 'send-question' || donationConfirmed) ? requestedPage : 'home';
+  const page = pageExists ? requestedPage : 'home';
   document.querySelectorAll('.page-view').forEach(view => {
     const active = view.dataset.page === page;
     view.classList.toggle('is-active', active);
@@ -348,41 +348,13 @@ function showPage() {
   window.scrollTo(0, 0);
 }
 
-function openDonationGate() {
-  donationConfirmed = false;
-  if (window.location.hash !== '#send-question') history.pushState(null, '', '#send-question');
-  $('#gate-locked-message').hidden = true;
-  if (!donationGate.open) donationGate.showModal();
-  showPage();
-}
-
 async function submitQuestion(event) {
   event.preventDefault();
   const t = translations[language];
-  if (!donationConfirmed) {
-    $('#question-status').textContent = t.questionGateClosed;
-    $('#question-status').hidden = false;
-    openDonationGate();
-    return;
-  }
-
   const form = event.currentTarget;
-  const data = new FormData(form);
-  const proof = data.get('proof');
+  const data = Object.fromEntries(new FormData(form));
   const status = $('#question-status');
   const submit = $('#question-submit');
-  let userError = null;
-  const allowedTypes = ['application/pdf', 'image/avif', 'image/gif', 'image/jpeg', 'image/png', 'image/webp'];
-  if (!(proof instanceof File) || !proof.size || !allowedTypes.includes(proof.type)) {
-    status.textContent = t.questionInvalidFile;
-    status.hidden = false;
-    return;
-  }
-  if (proof.size > 3 * 1024 * 1024) {
-    status.textContent = t.questionTooLarge;
-    status.hidden = false;
-    return;
-  }
 
   status.hidden = true;
   submit.disabled = true;
@@ -390,7 +362,8 @@ async function submitQuestion(event) {
   try {
     const response = await fetch('/api/send-question', {
       method: 'POST',
-      body: data
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
     });
     const responseText = await response.text();
     let result;
@@ -400,21 +373,16 @@ async function submitQuestion(event) {
       result = { error: responseText.trim() || `The server returned HTTP ${response.status} without a JSON response.` };
     }
     if (!response.ok) {
-      const errorKey = result.code === 'file_too_large' ? 'questionTooLarge' :
-        result.code === 'invalid_file' ? 'questionInvalidFile' : 'questionError';
-      userError = `${t[errorKey]} ${result.error || `HTTP ${response.status}`}`;
-      throw new Error(userError);
+      throw new Error(result.error || `HTTP ${response.status}`);
     }
     form.reset();
+    form.classList.add('is-sent');
     status.textContent = t.questionSuccess;
     status.hidden = false;
-    const fallback = $('#question-fallback');
-    fallback.href = result.fallbackUrl || 'mailto:clenella@gmail.com';
-    fallback.hidden = false;
-    fallback.focus();
+    status.focus();
   } catch (error) {
     console.error('Question submission failed:', error);
-    status.textContent = userError || `${t.questionError} ${error.message || ''}`.trim();
+    status.textContent = `${t.questionError} ${error.message || ''}`.trim();
     status.hidden = false;
   } finally {
     submit.disabled = false;
@@ -466,6 +434,7 @@ function setLanguage(lang) {
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.i18nAria]); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t[el.dataset.i18nPlaceholder]; });
   document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.lang === lang)));
+  renderQuestionOptions();
   renderPortals();
   renderSections();
   showPage();
@@ -533,20 +502,9 @@ document.addEventListener('click', event => {
   const lang = event.target.closest('[data-lang]');
   const image = event.target.closest('[data-image]');
   const chat = event.target.closest('[data-chat]');
-  const sendQuestion = event.target.closest('[data-send-question]');
   if (lang) setLanguage(lang.dataset.lang);
   if (image) { lightboxIndex = Number(image.dataset.image); $('#lightbox-img').classList.remove('zoomed'); updateLightbox(); lightbox.showModal(); }
   if (chat) askChat(chat.dataset.chat);
-  if (sendQuestion) { event.preventDefault(); openDonationGate(); }
-});
-donationGate.addEventListener('cancel', event => event.preventDefault());
-donationGate.querySelector('[data-gate-no]').addEventListener('click', () => { $('#gate-locked-message').hidden = false; });
-donationGate.querySelector('[data-gate-yes]').addEventListener('click', () => {
-  donationConfirmed = true;
-  $('#gate-locked-message').hidden = true;
-  donationGate.close();
-  showPage();
-  $('#question-name').focus();
 });
 $('#question-form').addEventListener('submit', submitQuestion);
 window.addEventListener('hashchange', showPage);
