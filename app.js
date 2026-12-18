@@ -1,15 +1,32 @@
 const STRIPE_URL = 'https://buy.stripe.com/00w14gfSQ8Je75fbuDg7e09';
 const DRIVE_URL = 'https://drive.google.com/drive/folders/1W-VprcuPH0AihEVFtYR3d3zIJM50iQdz';
 
-// Add paths to public reading screenshots here; static hosting cannot scan folders at runtime.
+// Add responsive image variants to each reading entry; static hosting cannot scan folders at runtime.
 const readingImages = [
-  './Reading full, public.png',
-  './Example public reading.png',
-  './Full reading example.png',
-  './Full reading example 2.png',
-  // './images/full-public-reading.jpg',
-  // './images/reading-1.jpg',
-  // './images/reading-2.jpg',
+  {
+    srcset: './reading-full-public-480.webp 480w, ./reading-full-public-960.webp 960w, ./reading-full-public-1436.webp 1436w',
+    fallback: './Reading full, public.png',
+    width: 1436,
+    height: 1710
+  },
+  {
+    srcset: './example-public-reading-480.webp 480w, ./example-public-reading-960.webp 960w, ./example-public-reading-1600.webp 1600w',
+    fallback: './Example public reading.png',
+    width: 1608,
+    height: 1404
+  },
+  {
+    srcset: './full-reading-example-480.webp 480w, ./full-reading-example-960.webp 960w, ./full-reading-example-1600.webp 1600w',
+    fallback: './Full reading example.png',
+    width: 1782,
+    height: 1300
+  },
+  {
+    srcset: './full-reading-example-2-480.webp 480w, ./full-reading-example-2-960.webp 960w, ./full-reading-example-2-1600.webp 1600w',
+    fallback: './Full reading example 2.png',
+    width: 1716,
+    height: 1326
+  }
 ];
 
 const translations = {
@@ -313,7 +330,7 @@ function renderSections() {
   if (index !== 4 && card.quote) content += `<blockquote class="dialog-quote">“${card.quote}”</blockquote>`;
   if (card.methods) content += `<div class="method-grid">${card.methods.map(method => `<article class="method-card"><span>${method[0]} / ✦</span><h3>${method[1]}</h3><p>${method[2]}</p></article>`).join('')}</div>`;
   if (index === 3) {
-    content += `<div class="gallery">${readingImages.map((src, i) => `<button class="gallery-item" type="button" data-image="${i}"><img src="${src}" alt="" loading="lazy"><span>${t.readingImage} 0${i + 1}</span></button>`).join('')}</div>`;
+    content += `<div class="gallery">${readingImages.map((image, i) => `<button class="gallery-item" type="button" data-image="${i}"><picture><source type="image/webp" srcset="${image.srcset}" sizes="(max-width: 700px) calc(100vw - 72px), (max-width: 1000px) 40vw, 440px"><img src="${image.fallback}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async"></picture><span>${t.readingImage} 0${i + 1}</span></button>`).join('')}</div>`;
     content += external(DRIVE_URL, t.archiveCta, 'button button-gold');
     content += `<div class="dialog-cta"><h3>${t.proofCta}</h3><div class="question-cta-stack">${external(STRIPE_URL, t.nextCta, 'button button-gold')} <a class="button button-outline" href="#send-question">${t.sendQuestionStep}</a></div></div>`;
   }
@@ -444,9 +461,14 @@ function setLanguage(lang) {
 
 function updateLightbox() {
   const t = translations[language];
+  const image = readingImages[lightboxIndex];
   const label = `${t.readingImage} 0${lightboxIndex + 1}`;
   $('#lightbox-caption').textContent = label;
-  $('#lightbox-img').src = readingImages[lightboxIndex];
+  $('#lightbox-img').src = image.fallback;
+  $('#lightbox-img').srcset = image.srcset;
+  $('#lightbox-img').sizes = '(max-width: 1100px) 100vw, 1100px';
+  $('#lightbox-img').width = image.width;
+  $('#lightbox-img').height = image.height;
   $('#lightbox-img').alt = label;
   lightbox.setAttribute('aria-label', label);
   $('#zoom-button').setAttribute('aria-label', $('#lightbox-img').classList.contains('zoomed') ? t.zoomOut : t.zoom);
@@ -529,40 +551,3 @@ $('#chat-form').addEventListener('submit', event => {
 });
 
 setLanguage('en');
-
-const canvas = $('#stars');
-const context = canvas.getContext('2d');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let stars = [];
-let animationFrame;
-function resizeStars() {
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = window.innerWidth * ratio;
-  canvas.height = window.innerHeight * ratio;
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  stars = Array.from({ length: Math.min(100, Math.floor(window.innerWidth * window.innerHeight / 10000)) }, () => ({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: Math.random() * .8 + .2, phase: Math.random() * 6 }));
-  drawStars(0);
-}
-function drawStars(time) {
-  context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  stars.forEach(star => {
-    context.globalAlpha = reducedMotion.matches ? .35 : .2 + (Math.sin(time / 1800 + star.phase) + 1) * .18;
-    context.fillStyle = '#e7d6b3';
-    context.beginPath(); context.arc(star.x, star.y, star.r, 0, Math.PI * 2); context.fill();
-  });
-  context.globalAlpha = 1;
-}
-function animateStars(time) {
-  drawStars(time);
-  animationFrame = requestAnimationFrame(animateStars);
-}
-function updateAnimation() {
-  cancelAnimationFrame(animationFrame);
-  if (!reducedMotion.matches && !document.hidden) animationFrame = requestAnimationFrame(animateStars);
-  else drawStars(0);
-}
-window.addEventListener('resize', resizeStars);
-document.addEventListener('visibilitychange', updateAnimation);
-reducedMotion.addEventListener('change', updateAnimation);
-resizeStars();
-updateAnimation();

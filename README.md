@@ -4,6 +4,8 @@ The website uses HTML, CSS and JavaScript, with Vercel Node.js serverless APIs f
 
 The home page, lunar hub, and each topic are separate hash-routed views (for example, `/#philosophy` or `/#methodology`) rather than one continuous scrolling landing page. Navigation links switch views and return to the top of the selected page.
 
+The initial viewport uses inline critical styles and system fonts; the full stylesheet is preloaded without blocking first paint. Hero artwork is prioritized, while lower-page artwork and reading examples are lazy-loaded in responsive WebP sizes. Static assets receive one-year immutable cache headers on Netlify and Vercel; the CSS and JavaScript URLs include a version query so deployments can invalidate cached copies. Both platforms deliver compressed text assets automatically when supported by the client.
+
 Translations live in the `translations` object in `app.js`. The gallery uses the public screenshots already in the repository; to add or replace screenshots, put the files in the repository and edit the `readingImages` list in `app.js`. Static hosting cannot discover newly added files automatically.
 
 The donation button opens the existing Stripe link. Configure and verify the payment amounts available in Stripe separately; the site cannot change the checkout's settings or guarantee a €0 checkout.

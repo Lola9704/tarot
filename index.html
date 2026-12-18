@@ -5,14 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07080f">
   <meta name="description" content="Daisy B — tarot and direct energy readings for clarity in the present moment.">
-  <link rel="icon" type="image/png" href="./Spiritual%20energy%20donation%20logo.png?v=1">
-  <link rel="apple-touch-icon" href="./Spiritual%20energy%20donation%20logo.png?v=1">
+  <link rel="icon" type="image/png" href="./daisy-site-icon.png">
+  <link rel="apple-touch-icon" href="./daisy-site-icon.png">
   <title>Daisy B — Tarot &amp; Direct Energy Readings</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="preload" as="image" imagesrcset="./hero-moon-480.webp 480w, ./hero-moon-960.webp 960w" imagesizes="(max-width: 700px) 230px, 420px" fetchpriority="high">
+  <style>
+    :root{color-scheme:dark;--bg:#07080f;--gold:#d4af70;--gold-bright:#e7c982;--text:#f4efe5;--muted:#a6a4ae;--line:rgba(224,195,139,.19);--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html{min-height:100%;max-width:100%;overflow-x:hidden}
+    body{max-width:100%;margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);overflow-x:clip}
+    img,svg,video{max-width:100%}
+    button,input{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    #stars{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1px 1px at 9% 12%,rgba(231,214,179,.52) 50%,transparent 100%),radial-gradient(1px 1px at 22% 64%,rgba(231,214,179,.38) 50%,transparent 100%),radial-gradient(1px 1px at 37% 28%,rgba(231,214,179,.46) 50%,transparent 100%),radial-gradient(1px 1px at 53% 78%,rgba(231,214,179,.36) 50%,transparent 100%),radial-gradient(1px 1px at 68% 17%,rgba(231,214,179,.48) 50%,transparent 100%),radial-gradient(1px 1px at 83% 54%,rgba(231,214,179,.4) 50%,transparent 100%),radial-gradient(1px 1px at 94% 88%,rgba(231,214,179,.42) 50%,transparent 100%)}
+    .wrap{width:min(1360px,calc(100% - 112px));margin-inline:auto}
+    .site-header{height:92px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 56px;border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:3;background:rgba(7,8,15,.88);backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:12px;font:20px/1 var(--serif);letter-spacing:.18em}
+    .brand small{display:block;margin-top:8px;color:#a89c87;font:8px var(--sans);letter-spacing:.2em}
+    .brand-mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;color:var(--gold)}
+    .brand-mark svg{display:block;width:100%;height:100%}
+    .main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.3vw,22px);flex:1}
+    .main-nav a{color:#d8d1c9;font-size:10px;white-space:nowrap}
+    .header-right{display:flex;align-items:center;gap:12px}
+    .languages{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:24px;padding:4px 7px;background:rgba(18,19,29,.7);color:#686973;font-size:10px}
+    .languages button{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#92919a;font-size:10px}
+    .languages button[aria-pressed=true]{color:var(--gold-bright)}
+    .button{min-height:50px;display:inline-flex;justify-content:center;align-items:center;gap:35px;padding:16px 21px;font-size:11px;font-weight:700;letter-spacing:.04em}
+    .button-gold{background:#d8bc82;color:#111016}
+    .nav-cta{min-height:40px;padding:10px 14px;white-space:nowrap}
+    .page-view{display:none}
+    .page-view.is-active{display:block}
+    .hero.page-view.is-active{display:grid}
+    .hero{min-height:690px;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;padding:70px 0 95px}
+    .hero-copy{position:relative;z-index:1;max-width:640px}
+    .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 25px;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.2em}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:var(--serif);font-weight:400}
+    h1{margin:0 0 28px;font-size:clamp(58px,6.6vw,104px);line-height:1.01;letter-spacing:-.055em}
+    em{color:var(--gold-bright);font-weight:400}
+    .hero-description{max-width:475px;color:#b5b2bb;font-size:15px;line-height:1.9}
+    .hero-actions{display:flex;align-items:center;gap:29px;flex-wrap:wrap;margin-top:34px}
+    .question-cta-stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+    .question-cta-stack .button{width:fit-content}
+    .text-link{color:#e8dfd1;font-size:11px;border-bottom:1px solid #756447;padding-bottom:5px}
+    .hero-signature{display:flex;align-items:center;gap:12px;margin-top:70px;color:#8f8990;font-size:9px;line-height:1.7;letter-spacing:.14em;white-space:pre-line}
+    .signature-star{font-size:27px;color:var(--gold)}
+    .hero-art{position:relative;min-height:550px;display:grid;place-items:center}
+    .moon{position:relative;width:min(34vw,420px);aspect-ratio:1;border:1px solid rgba(218,190,139,.33);border-radius:50%;padding:11px;box-shadow:0 0 80px rgba(109,86,142,.17),inset 0 0 38px rgba(212,175,112,.08)}
+    .moon-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:50%;background:#090a12;box-shadow:inset 0 0 50px #090a12}
+    .moon-inner img{display:block;width:100%;height:100%;object-fit:cover}
+    .orbit{position:absolute;width:min(41vw,510px);aspect-ratio:1;border:1px solid rgba(219,192,145,.13);border-radius:50%}
+    .orbit-two{width:min(47vw,585px);border-color:rgba(219,192,145,.07)}
+    .ticker{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;color:#a9987a;font-size:9px;letter-spacing:.25em;white-space:nowrap}
+    .ticker div{width:max-content;animation:drift 45s linear infinite}
+    .ticker span{margin:0 38px;color:var(--gold);font-size:13px}
+    @keyframes drift{to{transform:translateX(-40%)}}
+    @media(max-width:1100px){.wrap{width:min(100% - 60px,1360px)}.site-header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 30px 0}.main-nav{order:3;flex:0 0 100%;min-width:0;max-width:100%;justify-content:flex-start;overflow-x:auto;padding:0 0 12px}.hero{min-height:600px}}
+    @media(max-width:700px){.wrap{width:calc(100% - 36px)}.site-header{height:72px;padding:0 18px}.brand{font-size:17px}.brand small{font-size:7px}.brand-mark{width:33px;height:33px}.main-nav{gap:18px;scroll-snap-type:x proximity}.main-nav a{scroll-snap-align:start}.header-right{margin-left:auto;max-width:100%;gap:8px;flex-wrap:wrap;justify-content:flex-end}.nav-cta{padding:10px;font-size:9px}.hero{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0;padding:30px 0 65px}.hero.page-view.is-active{display:flex;flex-direction:column-reverse;align-items:stretch}.hero-art{min-height:310px}.moon{width:230px}.orbit{width:280px}.orbit-two{width:310px}.hero-copy{padding-top:35px}h1{font-size:clamp(52px,12vw,76px)}.hero-description{font-size:14px}.hero-signature{margin-top:42px}.hero-actions{gap:20px}}
+    @media(max-width:420px){.brand small{display:none}.header-right{gap:5px}.languages{gap:1px;padding:3px}.languages button{padding:4px}.nav-cta{padding:8px;font-size:8px}}
+    @media(max-width:380px){.brand{font-size:14px}}
+  </style>
+  <link rel="preload" href="styles.css?v=1" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="styles.css?v=1"></noscript>
+  <script src="app.js?v=1" defer></script>
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
+  <div id="stars" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home" data-i18n-aria="home" aria-label="Daisy B — home">
       <span class="brand-mark" aria-hidden="true">
@@ -44,7 +104,7 @@
   </header>
 
   <main id="home">
-    <section class="hero wrap page-view" data-page="home" aria-labelledby="hero-title">
+    <section class="hero wrap page-view is-active" data-page="home" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow"><span class="spark">✦</span> <span data-i18n="heroEyebrow">FOR THE WILDLY SELF-AWARE</span> <span class="eyebrow-line"></span> <span>01 / 06</span></div>
         <h1 id="hero-title"><span data-i18n="heroTitle1">The truth is</span><br><em data-i18n="heroTitle2">your power.</em></h1>
@@ -61,14 +121,14 @@
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
         <div class="orbit-label orbit-label-top" data-i18n="orbitLabel">THE PRESENT IS EVERYTHING</div>
-        <div class="moon"><div class="moon-inner"></div></div>
+        <div class="moon"><div class="moon-inner"><picture><source type="image/webp" srcset="./hero-moon-480.webp 480w, ./hero-moon-960.webp 960w" sizes="(max-width: 700px) 230px, 420px"><img src="./Amethyst moon meditation.png" width="1024" height="1024" alt="" loading="eager" fetchpriority="high" decoding="async"></picture></div></div>
         <span class="art-star star-one">✦</span><span class="art-star star-two">✧</span><span class="art-star star-three">✳</span>
         <div class="art-caption"><span>☾</span> &nbsp; <span data-i18n="artCaption">AS ABOVE, SO WITHIN</span> &nbsp; <span>☽</span></div>
       </div>
       <div class="hero-side" aria-hidden="true" data-i18n="heroSide">CLARITY · NOT COMFORT · DAISY B</div>
     </section>
 
-    <div class="ticker page-view" data-page="home" aria-hidden="true"><div><span data-i18n="tickerTruth">TRUTH OVER COMFORT</span> ✦ <span data-i18n="tickerNow">THE POWER OF NOW</span> ✦ <span data-i18n="tickerPromises">NO FALSE PROMISES</span> ✦ <span data-i18n="tickerCome">COME AS YOU ARE</span> ✦ <span data-i18n="tickerTruth">TRUTH OVER COMFORT</span> ✦ <span data-i18n="tickerNow">THE POWER OF NOW</span> ✦ <span data-i18n="tickerPromises">NO FALSE PROMISES</span> ✦</div></div>
+    <div class="ticker page-view is-active" data-page="home" aria-hidden="true"><div><span data-i18n="tickerTruth">TRUTH OVER COMFORT</span> ✦ <span data-i18n="tickerNow">THE POWER OF NOW</span> ✦ <span data-i18n="tickerPromises">NO FALSE PROMISES</span> ✦ <span data-i18n="tickerCome">COME AS YOU ARE</span> ✦ <span data-i18n="tickerTruth">TRUTH OVER COMFORT</span> ✦ <span data-i18n="tickerNow">THE POWER OF NOW</span> ✦ <span data-i18n="tickerPromises">NO FALSE PROMISES</span> ✦</div></div>
 
     <section class="hub-section wrap page-view" data-page="hub" id="hub" aria-labelledby="hub-title">
       <div class="section-heading">
@@ -77,6 +137,7 @@
       </div>
       <div class="hub-layout">
         <aside class="manifesto">
+          <picture class="manifesto-art" aria-hidden="true"><source type="image/webp" srcset="./manifesto-cosmic-480.webp 480w, ./manifesto-cosmic-960.webp 960w" sizes="(max-width: 700px) calc(100vw - 36px), 250px"><img src="./Cosmic intuition artwork.png" width="1024" height="1024" alt="" loading="lazy" decoding="async"></picture>
           <span class="manifesto-index" data-i18n="manifestoIndex">THE MANIFESTO / 01</span>
           <span class="manifesto-symbol" aria-hidden="true">✳</span>
           <p data-i18n="manifesto">90% of tarot readers tell you what you want to hear. Here, I tell you what you DON'T want to hear.</p>
@@ -126,7 +187,7 @@
 
   <dialog id="lightbox" class="lightbox" aria-label="Reading image">
     <div class="lightbox-bar"><span id="lightbox-caption"></span><div><button id="zoom-button" class="icon-button" type="button" data-i18n-aria="zoom" aria-label="Zoom image">＋</button><button class="icon-button close-lightbox" type="button" data-i18n-aria="close" aria-label="Close">✕</button></div></div>
-    <div class="lightbox-image"><img id="lightbox-img" alt=""></div>
+    <div class="lightbox-image"><img id="lightbox-img" width="1600" height="1200" alt="" decoding="async"></div>
   </dialog>
 
   <div class="chat-widget">
