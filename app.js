@@ -163,8 +163,16 @@ const additions = {
     questionInvalidFile: 'Please attach an image or PDF as proof of donation.',
     questionGateClosed: 'Please confirm your donation before submitting your question.',
     heroCta: 'Get Your Reading Now (Pay What You Can)', archiveCta: 'See All Full Readings on Google Drive', nextCta: 'Be Next — Request Your Reading',
-    pricingTitle: 'Pricing & Sacred Donation', stepsTitle: 'How it works', steps: ['Choose your donation via Stripe.', 'Send your question and context.', 'Receive your unfiltered Tarot & Oracle reading.'],
-    stepsNote: 'After donating, return here and use Send Your Question to submit your details and receipt. Payment options are configured at Stripe checkout.',
+    pricingTitle: 'Pricing',
+    pricingMostPopular: 'Most Popular',
+    pricingTiers: [
+      { title: 'Block Check', price: '$50', details: ['1 past/present situation + main obstacle', 'Short written response · 3 cards'], cta: 'Book Block Check', url: 'https://buy.stripe.com/5kQfZaeOM5x2fBL9mvg7e0a' },
+      { title: 'Unspoken Blocks Reading', price: '$75', details: ['Live Energy Reading + Oracle', 'Heart Chakra Reset via Email'], cta: 'Book Unspoken Blocks', url: 'https://buy.stripe.com/6oU00ccGEbVqblv9mvg7e0b', popular: true },
+      { title: 'Deep Clarity & Strategy', price: '$150', details: ['Full assessment', 'Blind spots in relationships and decision-making', 'Concrete action plan'], cta: 'Book Deep Clarity', url: 'https://buy.stripe.com/3cI5kw3644sYblv2Y7g7e0c' }
+    ],
+    pricingCommunity: 'On a low budget? Pay what you need — sliding-scale donations are still welcome (limited Saturday slots).',
+    pricingFormLink: 'Open the donation / question form',
+    pricingDelivery: 'All readings delivered via email every Saturday.',
     chatPrivacy: 'AI assistant powered by Anthropic. Messages are sent to Anthropic; please do not share sensitive information.', typing: 'The lunar assistant is thinking…',
     ritualTitle: 'A practical cord-cutting ritual', ritualIntro: 'A symbolic exercise for letting go. Keep it simple:',
     ritualSteps: ["Write the person's name multiple times on a piece of paper.", 'Place the paper in a sealed, clearly labelled container with vinegar.', 'Keep it in the refrigerator for a few days — 3 days maximum.', 'Remove and cut the paper to symbolically sever the tie, then dispose of it safely.'],
@@ -202,8 +210,16 @@ const additions = {
     questionInvalidFile: 'Veuillez joindre une image ou un PDF comme preuve de donation.',
     questionGateClosed: 'Veuillez confirmer votre donation avant d’envoyer votre question.',
     heroCta: 'Demandez votre lecture (don libre)', archiveCta: 'Voir toutes les lectures sur Google Drive', nextCta: 'À votre tour — Demander une lecture',
-    pricingTitle: 'Tarifs & don sacré', stepsTitle: 'Comment ça marche', steps: ['Choisissez votre don via Stripe.', 'Envoyez votre question et son contexte.', 'Recevez votre lecture de Tarot & Oracle sans filtre.'],
-    stepsNote: "Après votre don, revenez ici et utilisez « Envoyer votre question » pour transmettre vos coordonnées et votre reçu. Les options de paiement se configurent sur Stripe.",
+    pricingTitle: 'Tarifs',
+    pricingMostPopular: 'Le plus populaire',
+    pricingTiers: [
+      { title: 'Blocage ciblé', price: '$50', details: ['1 situation passée/présente + obstacle principal', 'Réponse écrite courte · 3 cartes'], cta: 'Réserver le bilan ciblé', url: 'https://buy.stripe.com/5kQfZaeOM5x2fBL9mvg7e0a' },
+      { title: 'Lecture des blocages inexprimés', price: '$75', details: ['Lecture énergétique en direct + oracle', 'Rééquilibrage du chakra du cœur par e-mail'], cta: 'Réserver la lecture', url: 'https://buy.stripe.com/6oU00ccGEbVqblv9mvg7e0b', popular: true },
+      { title: 'Clarté & stratégie approfondies', price: '$150', details: ['Évaluation complète', 'Angles morts dans les relations et la prise de décision', 'Plan d’action concret'], cta: 'Réserver la clarté', url: 'https://buy.stripe.com/3cI5kw3644sYblv2Y7g7e0c' }
+    ],
+    pricingCommunity: 'Petit budget ? Payez selon vos moyens — les dons à montant libre sont toujours les bienvenus (places limitées le samedi).',
+    pricingFormLink: 'Ouvrir le formulaire de don / question',
+    pricingDelivery: 'Toutes les lectures sont envoyées par e-mail chaque samedi.',
     chatPrivacy: 'Assistant IA propulsé par Anthropic. Les messages sont envoyés à Anthropic. Ne partagez pas de données sensibles.', typing: "L’assistant lunaire réfléchit…",
     ritualTitle: 'Un rituel pratique pour couper les liens', ritualIntro: 'Un exercice symbolique pour lâcher prise. Faites simple :',
     ritualSteps: ["Écrivez plusieurs fois le nom de la personne sur un papier.", 'Placez le papier avec du vinaigre dans un récipient fermé et clairement étiqueté.', 'Gardez-le au réfrigérateur quelques jours — 3 jours maximum.', 'Retirez et découpez le papier pour couper symboliquement le lien, puis jetez-le sans risque.'],
@@ -241,8 +257,16 @@ const additions = {
     questionInvalidFile: 'Adjunta una imagen o PDF como comprobante de donación.',
     questionGateClosed: 'Confirma tu donación antes de enviar tu pregunta.',
     heroCta: 'Solicita tu lectura ahora (aporta lo que puedas)', archiveCta: 'Ver todas las lecturas en Google Drive', nextCta: 'Te toca — Solicita tu lectura',
-    pricingTitle: 'Precios y donación sagrada', stepsTitle: 'Cómo funciona', steps: ['Elige tu donación mediante Stripe.', 'Envía tu pregunta y su contexto.', 'Recibe tu lectura de Tarot y Oráculo sin filtros.'],
-    stepsNote: 'Después de donar, vuelve aquí y usa « Enviar tu pregunta » para mandar tus datos y el comprobante. Las opciones de pago se configuran en Stripe.',
+    pricingTitle: 'Precios',
+    pricingMostPopular: 'Más popular',
+    pricingTiers: [
+      { title: 'Revisión de bloqueo', price: '$50', details: ['1 situación pasada/presente + obstáculo principal', 'Respuesta breve por escrito · 3 cartas'], cta: 'Reservar revisión', url: 'https://buy.stripe.com/5kQfZaeOM5x2fBL9mvg7e0a' },
+      { title: 'Lectura de bloqueos no expresados', price: '$75', details: ['Lectura energética en directo + oráculo', 'Reajuste del chakra del corazón por email'], cta: 'Reservar lectura', url: 'https://buy.stripe.com/6oU00ccGEbVqblv9mvg7e0b', popular: true },
+      { title: 'Claridad profunda y estrategia', price: '$150', details: ['Evaluación completa', 'Puntos ciegos en relaciones y toma de decisiones', 'Plan de acción concreto'], cta: 'Reservar claridad', url: 'https://buy.stripe.com/3cI5kw3644sYblv2Y7g7e0c' }
+    ],
+    pricingCommunity: '¿Presupuesto ajustado? Paga lo que necesites — las donaciones de escala móvil siguen siendo bienvenidas (plazas limitadas los sábados).',
+    pricingFormLink: 'Abrir el formulario de donación / pregunta',
+    pricingDelivery: 'Todas las lecturas se entregan por email cada sábado.',
     chatPrivacy: 'Asistente de IA de Anthropic. Los mensajes se envían a Anthropic. No compartas información sensible.', typing: 'El asistente lunar está pensando…',
     ritualTitle: 'Un ritual práctico para cortar lazos', ritualIntro: 'Un ejercicio simbólico para soltar. Sin complicaciones:',
     ritualSteps: ['Escribe varias veces el nombre de la persona en un papel.', 'Coloca el papel con vinagre en un recipiente cerrado y claramente etiquetado.', 'Guárdalo en el refrigerador unos días: 3 días como máximo.', 'Saca y corta el papel para cortar el lazo simbólicamente; después deséchalo de forma segura.'],
@@ -282,15 +306,16 @@ function renderPortals() {
 function renderSections() {
   const t = translations[language];
   $('#reading-sections').innerHTML = t.cards.map((card, index) => {
-  let content = `<div class="dialog-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${index === 4 ? t.pricingTitle : card.title}</h2><p class="dialog-lead">${card.lead}</p></div><div class="dialog-body">${card.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>`;
-  if (card.quote) content += `<blockquote class="dialog-quote">“${card.quote}”</blockquote>`;
+  let content = index === 4
+    ? `<div class="pricing-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${t.pricingTitle}</h2></div><div class="pricing-grid">${t.pricingTiers.map((tier, tierIndex) => `<article class="pricing-card${tier.popular ? ' pricing-card-popular' : ''}" aria-labelledby="pricing-tier-${tierIndex}"><div class="pricing-card-heading">${tier.popular ? `<span class="pricing-badge">${t.pricingMostPopular}</span>` : '<span class="pricing-badge pricing-badge-empty" aria-hidden="true"></span>'}<h3 id="pricing-tier-${tierIndex}">${tier.title}</h3><p class="pricing-price">${tier.price}</p></div><ul class="pricing-features">${tier.details.map(detail => `<li>${detail}</li>`).join('')}</ul>${external(tier.url, tier.cta, 'button button-gold pricing-cta')}</article>`).join('')}</div><aside class="pricing-community"><p>${t.pricingCommunity}</p><a class="text-link" href="#send-question" data-send-question>${t.pricingFormLink} <span aria-hidden="true">↗</span></a></aside><p class="pricing-delivery">${t.pricingDelivery}</p>`
+    : `<div class="dialog-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${card.title}</h2><p class="dialog-lead">${card.lead}</p></div><div class="dialog-body">${card.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>`;
+  if (index !== 4 && card.quote) content += `<blockquote class="dialog-quote">“${card.quote}”</blockquote>`;
   if (card.methods) content += `<div class="method-grid">${card.methods.map(method => `<article class="method-card"><span>${method[0]} / ✦</span><h3>${method[1]}</h3><p>${method[2]}</p></article>`).join('')}</div>`;
   if (index === 3) {
     content += `<div class="gallery">${readingImages.map((src, i) => `<button class="gallery-item" type="button" data-image="${i}"><img src="${src}" alt="" loading="lazy"><span>${t.readingImage} 0${i + 1}</span></button>`).join('')}</div>`;
     content += external(DRIVE_URL, t.archiveCta, 'button button-gold');
     content += `<div class="dialog-cta"><h3>${t.proofCta}</h3><div class="question-cta-stack">${external(STRIPE_URL, t.nextCta, 'button button-gold')} <a class="button button-outline" href="#send-question" data-send-question>${t.sendQuestionStep}</a></div></div>`;
   }
-  if (index === 4) content += `<h3 class="subheading">${t.stepsTitle}</h3><ol class="pricing-steps">${t.steps.map(step => `<li>${step}</li>`).join('')}</ol><p class="small-note">${t.stepsNote}</p><div class="dialog-actions question-cta-stack">${external(STRIPE_URL, t.request, 'button button-gold')} <a class="button button-outline" href="#send-question" data-send-question>${t.sendQuestionStep}</a></div><p class="small-note">${t.donationNote}</p>`;
   if (index === 5) {
     const resourceCard = resource => `<a class="resource-card" href="${resource[3]}" target="_blank" rel="noopener noreferrer"><span class="resource-label">${resource[0]}</span><h3>${resource[1]}</h3><p>${resource[2]}</p><span class="resource-arrow" aria-hidden="true">↗</span></a>`;
     content += `<div class="resource-grid">${t.resources.map(resourceCard).join('')}${t.newResources.slice(0, 3).map(resourceCard).join('')}<div class="resource-with-disclaimer">${resourceCard(t.newResources[3])}<p>${t.revengeDisclaimer}</p></div></div><p class="small-note">${t.guideNote}</p>`;
