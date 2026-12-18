@@ -34,15 +34,15 @@ const translations = {
     brandSub: 'TAROT & ENERGY', headerNote: 'A LITTLE LESS MAGIC. A LOT MORE TRUTH.', languageLabel: 'Choose language', home: 'Daisy B — home',
     orbitLabel: 'THE PRESENT IS EVERYTHING', artCaption: 'AS ABOVE, SO WITHIN', heroSide: 'CLARITY · NOT COMFORT · DAISY B', tickerTruth: 'TRUTH OVER COMFORT', tickerNow: 'THE POWER OF NOW', tickerPromises: 'NO FALSE PROMISES', tickerCome: 'COME AS YOU ARE', manifestoIndex: 'THE MANIFESTO / 01', dialogHub: '/ THE LUNAR HUB',
     heroEyebrow: 'FOR THE WILDLY SELF-AWARE', heroTitle1: 'The truth is', heroTitle2: 'your power.',
-    heroDescription: 'No predictions. No sugarcoating. Just honest readings that bring you back to the one place you can change anything: right here, right now.',
-    request: 'Request a reading / Donate', explore: 'Explore the lunar hub', heroSignature: 'LONG-TIME PRACTITIONER\nDIRECT. INTUITIVE. UNFILTERED.',
+    heroDescription: 'Energetic diagnostics & minor-arcana tarot. No sugarcoating, no fate scripts — just what is blocked right now and what to move next.',
+    request: 'Request a reading / Donate', heroSignature: 'LONG-TIME PRACTITIONER\nDIRECT. INTUITIVE. UNFILTERED.',
     hubEyebrow: 'YOUR JOURNEY STARTS HERE', hubTitle: 'Enter the', hubTitleEm: 'lunar hub.', hubDescription: 'Six doorways. One honest conversation.\nChoose what calls to you.',
     manifesto: "90% of tarot readers tell you what you want to hear. Here, I tell you what you DON'T want to hear.",
     closingEyebrow: 'YOUR NEXT CHAPTER STARTS NOW', closingTitle: 'Ready for the', closingEm: 'real thing?', closingText: "Clarity isn't always comfortable. But it changes everything.",
     footer: 'Tarot, energy & the courage to see clearly.', footerNote: 'MADE FOR THE PRESENT MOMENT', close: 'Close', zoom: 'Zoom image', zoomOut: 'Zoom out',
     chatTitle: 'The lunar assistant', chatStatus: 'A little clarity, right now.', chatToggle: 'NEED CLARITY?', chatInputLabel: 'Ask a question', chatPlaceholder: 'Ask me something...', send: 'Send message',
     portalLabel: 'Open portal', readingImage: 'Public reading', archive: 'Consult full readings archive', archiveLong: 'Consult full readings archive (Google Drive)',
-    proofCta: 'Be the next one to get real clarity', donationNote: 'The available payment amounts and options are shown securely at Stripe checkout. A free contribution may not be available there.',
+    proofCta: 'Be the next one to get real clarity', proofFraming: 'Verified client feedback covering both energetic reads and tarot spreads — pattern accuracy, blind spots, and practical next steps.', donationNote: 'The available payment amounts and options are shown securely at Stripe checkout. A free contribution may not be available there.',
     guideNote: 'These resources are for reflection and relaxation, not medical treatment. Frequency claims are not established medical benefits.',
     cards: [
       { category: 'THE PHILOSOPHY', title: 'The honest truth', desc: 'A different kind of reading starts here.', icon: '✳', lead: "You don't need another beautiful lie.", paragraphs: ["Many readers tell you what you want to hear. Daisy B is a long-time practitioner who chooses honesty over reassurance, even when the truth is uncomfortable.", "Claims of predicting the future sell certainty that no one can have. A promise that you will meet a rich man is a fantasy, not a fact."], quote: 'Clarity is more useful than comfort.' },
@@ -75,15 +75,15 @@ const translations = {
     brandSub: 'TAROT & ÉNERGIE', headerNote: 'UN PEU MOINS DE MAGIE. BEAUCOUP PLUS DE VÉRITÉ.', languageLabel: 'Choisir la langue', home: 'Daisy B — accueil',
     orbitLabel: 'LE PRÉSENT EST ESSENTIEL', artCaption: 'LE CIEL EN SOI', heroSide: 'CLARTÉ · PAS COMPLAISANCE · DAISY B', tickerTruth: 'LA VÉRITÉ AVANT LE CONFORT', tickerNow: 'LE POUVOIR DU PRÉSENT', tickerPromises: 'SANS FAUSSES PROMESSES', tickerCome: 'VENEZ COMME VOUS ÊTES', manifestoIndex: 'LE MANIFESTE / 01', dialogHub: '/ LE PORTAIL LUNAIRE',
     heroEyebrow: 'POUR LES ÂMES QUI VEULENT SE COMPRENDRE', heroTitle1: 'La vérité est', heroTitle2: 'votre pouvoir.',
-    heroDescription: "Pas de prédictions. Pas de complaisance. Des lectures sincères qui vous ramènent au seul endroit où vous pouvez agir : ici et maintenant.",
-    request: 'Demander une lecture / Faire un don', explore: 'Explorer le portail lunaire', heroSignature: 'PRATICIENNE DE LONGUE DATE\nDIRECTE. INTUITIVE. SANS FILTRE.',
+    heroDescription: "Diagnostics énergétiques et tarot des arcanes mineurs. Sans complaisance ni scénario écrit d'avance — seulement ce qui est bloqué maintenant et la prochaine étape à franchir.",
+    request: 'Demander une lecture / Faire un don', heroSignature: 'PRATICIENNE DE LONGUE DATE\nDIRECTE. INTUITIVE. SANS FILTRE.',
     hubEyebrow: 'VOTRE VOYAGE COMMENCE ICI', hubTitle: 'Entrez dans le', hubTitleEm: 'portail lunaire.', hubDescription: 'Six portes. Une conversation sincère.\nChoisissez celle qui vous appelle.',
     manifesto: "90 % des tarologues vous disent ce que vous voulez entendre. Ici, je vous dis ce que vous ne voulez PAS entendre.",
     closingEyebrow: "VOTRE PROCHAIN CHAPITRE COMMENCE MAINTENANT", closingTitle: 'Prête à voir', closingEm: 'la vérité ?', closingText: "La clarté n'est pas toujours confortable. Mais elle change tout.",
     footer: 'Tarot, énergie et courage de voir clair.', footerNote: 'CRÉÉ POUR LE MOMENT PRÉSENT', close: 'Fermer', zoom: "Agrandir l’image", zoomOut: "Réduire l’image",
     chatTitle: "L'assistant lunaire", chatStatus: 'Un peu de clarté, maintenant.', chatToggle: 'BESOIN DE CLARTÉ ?', chatInputLabel: 'Poser une question', chatPlaceholder: 'Posez-moi une question...', send: 'Envoyer le message',
     portalLabel: 'Ouvrir le portail', readingImage: 'Lecture publique', archive: "Consulter les archives des lectures", archiveLong: 'Consulter toutes les archives des lectures (Google Drive)',
-    proofCta: 'À votre tour de trouver une vraie clarté', donationNote: "Les montants et options disponibles sont indiqués sur la page sécurisée Stripe. Une contribution gratuite peut ne pas y être proposée.",
+    proofCta: 'À votre tour de trouver une vraie clarté', proofFraming: 'Retours clients vérifiés sur les lectures énergétiques et les tirages de tarot : justesse des tendances, angles morts et prochaines étapes concrètes.', donationNote: "Les montants et options disponibles sont indiqués sur la page sécurisée Stripe. Une contribution gratuite peut ne pas y être proposée.",
     guideNote: "Ces ressources invitent à la réflexion et à la détente ; elles ne sont pas un traitement médical. Les bienfaits médicaux attribués aux fréquences ne sont pas établis.",
     cards: [
       { category: 'LA PHILOSOPHIE', title: 'La vérité sans filtre', desc: 'Une autre façon de lire commence ici.', icon: '✳', lead: "Vous n'avez pas besoin d'un autre beau mensonge.", paragraphs: ["Beaucoup de tarologues vous disent ce que vous voulez entendre. Daisy B, praticienne de longue date, choisit la sincérité plutôt que les paroles rassurantes, même lorsque la vérité dérange.", "Prétendre prédire l'avenir revient à vendre une certitude que personne ne possède. Promettre que vous rencontrerez un homme riche est une fantaisie, pas un fait."], quote: 'La clarté est plus utile que le confort.' },
@@ -116,15 +116,15 @@ const translations = {
     brandSub: 'TAROT Y ENERGÍA', headerNote: 'UN POCO MENOS DE MAGIA. MUCHA MÁS VERDAD.', languageLabel: 'Elegir idioma', home: 'Daisy B — inicio',
     orbitLabel: 'EL PRESENTE LO ES TODO', artCaption: 'COMO ARRIBA, ASÍ ADENTRO', heroSide: 'CLARIDAD · NO COMODIDAD · DAISY B', tickerTruth: 'LA VERDAD ANTES QUE LA COMODIDAD', tickerNow: 'EL PODER DEL AHORA', tickerPromises: 'SIN FALSAS PROMESAS', tickerCome: 'VEN TAL COMO ERES', manifestoIndex: 'EL MANIFIESTO / 01', dialogHub: '/ EL PORTAL LUNAR',
     heroEyebrow: 'PARA QUIENES QUIEREN CONOCERSE', heroTitle1: 'La verdad es', heroTitle2: 'tu poder.',
-    heroDescription: 'Sin predicciones. Sin endulzar la realidad. Lecturas honestas que te devuelven al único lugar donde puedes cambiar algo: aquí y ahora.',
-    request: 'Solicitar una lectura / Donar', explore: 'Explorar el portal lunar', heroSignature: 'PRACTICANTE DE LARGA TRAYECTORIA\nDIRECTA. INTUITIVA. SIN FILTROS.',
+    heroDescription: 'Diagnósticos energéticos y tarot de arcanos menores. Sin endulzar la realidad ni escribirte el destino: solo lo que está bloqueado ahora y qué mover después.',
+    request: 'Solicitar una lectura / Donar', heroSignature: 'PRACTICANTE DE LARGA TRAYECTORIA\nDIRECTA. INTUITIVA. SIN FILTROS.',
     hubEyebrow: 'TU VIAJE COMIENZA AQUÍ', hubTitle: 'Entra en el', hubTitleEm: 'portal lunar.', hubDescription: 'Seis puertas. Una conversación honesta.\nElige la que te llame.',
     manifesto: 'El 90 % de los lectores de tarot te dicen lo que quieres oír. Aquí te digo lo que NO quieres oír.',
     closingEyebrow: 'TU PRÓXIMO CAPÍTULO EMPIEZA AHORA', closingTitle: '¿Lista para', closingEm: 'la verdad?', closingText: 'La claridad no siempre es cómoda. Pero lo cambia todo.',
     footer: 'Tarot, energía y el valor de ver con claridad.', footerNote: 'HECHO PARA EL MOMENTO PRESENTE', close: 'Cerrar', zoom: 'Ampliar imagen', zoomOut: 'Reducir imagen',
     chatTitle: 'El asistente lunar', chatStatus: 'Un poco de claridad, ahora.', chatToggle: '¿NECESITAS CLARIDAD?', chatInputLabel: 'Haz una pregunta', chatPlaceholder: 'Pregúntame algo...', send: 'Enviar mensaje',
     portalLabel: 'Abrir portal', readingImage: 'Lectura pública', archive: 'Consultar archivo de lecturas', archiveLong: 'Consultar el archivo completo de lecturas (Google Drive)',
-    proofCta: 'Sé la próxima persona en encontrar claridad real', donationNote: 'Los importes y opciones disponibles aparecen en la página segura de Stripe. Es posible que allí no se ofrezca una contribución gratuita.',
+    proofCta: 'Sé la próxima persona en encontrar claridad real', proofFraming: 'Comentarios verificados de clientes sobre lecturas energéticas y tiradas de tarot: precisión de patrones, puntos ciegos y próximos pasos prácticos.', donationNote: 'Los importes y opciones disponibles aparecen en la página segura de Stripe. Es posible que allí no se ofrezca una contribución gratuita.',
     guideNote: 'Estos recursos son para la reflexión y la relajación, no son un tratamiento médico. Los beneficios médicos atribuidos a las frecuencias no están establecidos.',
     cards: [
       { category: 'LA FILOSOFÍA', title: 'La verdad sin filtros', desc: 'Una forma diferente de leer empieza aquí.', icon: '✳', lead: 'No necesitas otra bonita mentira.', paragraphs: ['Muchos lectores te dicen lo que quieres oír. Daisy B, practicante de larga trayectoria, elige la honestidad antes que las palabras tranquilizadoras, incluso cuando la verdad incomoda.', 'Quienes dicen predecir el futuro venden una certeza que nadie puede tener. Prometer que conocerás a un hombre rico es una fantasía, no un hecho.'], quote: 'La claridad es más útil que la comodidad.' },
@@ -177,7 +177,7 @@ const additions = {
     questionSubmit: 'Send Your Question', questionSending: 'Sending securely…',
     questionSuccess: 'Sent — readings are delivered via email under 48h',
     questionError: 'We could not send your question. Please try again in a moment.',
-    heroCta: 'Get Your Reading Now (Pay What You Can)', archiveCta: 'See All Full Readings on Google Drive', nextCta: 'Be Next — Request Your Reading',
+    heroCta: 'Book a Reading ($50+)', heroQuestionCta: 'Send Your Question / Donate', archiveCta: 'See All Full Readings on Google Drive', nextCta: 'Be Next — Request Your Reading',
     pricingTitle: 'Pricing',
     pricingMostPopular: 'Most Popular',
     pricingTiers: [
@@ -221,7 +221,7 @@ const additions = {
     questionSubmit: 'Envoyer votre question', questionSending: 'Envoi sécurisé…',
     questionSuccess: 'Envoyé — les lectures sont envoyées par e-mail sous 48 h.',
     questionError: "Nous n'avons pas pu envoyer votre question. Veuillez réessayer dans un instant.",
-    heroCta: 'Demandez votre lecture (don libre)', archiveCta: 'Voir toutes les lectures sur Google Drive', nextCta: 'À votre tour — Demander une lecture',
+    heroCta: 'Réserver une lecture (50 $+)', heroQuestionCta: 'Envoyer votre question / Faire un don', archiveCta: 'Voir toutes les lectures sur Google Drive', nextCta: 'À votre tour — Demander une lecture',
     pricingTitle: 'Tarifs',
     pricingMostPopular: 'Le plus populaire',
     pricingTiers: [
@@ -265,7 +265,7 @@ const additions = {
     questionSubmit: 'Enviar tu pregunta', questionSending: 'Enviando de forma segura…',
     questionSuccess: 'Enviado — las lecturas se entregan por email en menos de 48 h.',
     questionError: 'No se pudo enviar tu pregunta. Inténtalo de nuevo en un momento.',
-    heroCta: 'Solicita tu lectura ahora (aporta lo que puedas)', archiveCta: 'Ver todas las lecturas en Google Drive', nextCta: 'Te toca — Solicita tu lectura',
+    heroCta: 'Reservar una lectura ($50+)', heroQuestionCta: 'Enviar tu pregunta / Donar', archiveCta: 'Ver todas las lecturas en Google Drive', nextCta: 'Te toca — Solicita tu lectura',
     pricingTitle: 'Precios',
     pricingMostPopular: 'Más popular',
     pricingTiers: [
@@ -327,6 +327,7 @@ function renderSections() {
   let content = index === 4
     ? `<div class="pricing-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${t.pricingTitle}</h2></div><div class="pricing-grid">${t.pricingTiers.map((tier, tierIndex) => `<article class="pricing-card${tier.popular ? ' pricing-card-popular' : ''}" aria-labelledby="pricing-tier-${tierIndex}"><div class="pricing-card-heading">${tier.popular ? `<span class="pricing-badge">${t.pricingMostPopular}</span>` : '<span class="pricing-badge pricing-badge-empty" aria-hidden="true"></span>'}<h3 id="pricing-tier-${tierIndex}">${tier.title}</h3><p class="pricing-price">${tier.price}</p></div><ul class="pricing-features">${tier.details.map(detail => `<li>${detail}</li>`).join('')}</ul>${external(tier.url, tier.cta, 'button button-gold pricing-cta')}</article>`).join('')}</div><aside class="pricing-community"><p>${t.pricingCommunity}</p><a class="text-link" href="#send-question">${t.pricingFormLink} <span aria-hidden="true">↗</span></a></aside><p class="pricing-delivery">${t.pricingDelivery}</p>`
     : `<div class="dialog-intro"><p class="eyebrow"><span class="spark">✦</span> 0${index + 1} / 06 &nbsp; ${card.category}</p><h2 id="${sectionIds[index]}-title">${card.title}</h2><p class="dialog-lead">${card.lead}</p></div><div class="dialog-body">${card.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>`;
+  if (index === 3) content += `<p class="proof-framing">${t.proofFraming}</p>`;
   if (index !== 4 && card.quote) content += `<blockquote class="dialog-quote">“${card.quote}”</blockquote>`;
   if (card.methods) content += `<div class="method-grid">${card.methods.map(method => `<article class="method-card"><span>${method[0]} / ✦</span><h3>${method[1]}</h3><p>${method[2]}</p></article>`).join('')}</div>`;
   if (index === 3) {
